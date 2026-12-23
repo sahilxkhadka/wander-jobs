@@ -4,7 +4,9 @@
 
 **See what happens to your tech job by 2032, acted out by 100 little people.**
 
-![The crowd forms the number 2032, holds up job signs, loses 10 people and gains 18, then lines up behind someone's CV](docs/demo.webp)
+### [jobs.wanderpx.com](https://jobs.wanderpx.com)
+
+[![The crowd forms the number 2032, holds up job signs, loses 10 people and gains 18, then lines up behind someone's CV](docs/demo.webp)](https://jobs.wanderpx.com)
 
 [![Check](https://github.com/sahilxkhadka/wander-jobs/actions/workflows/check.yml/badge.svg)](https://github.com/sahilxkhadka/wander-jobs/actions/workflows/check.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-ff4f2e)](LICENSE)

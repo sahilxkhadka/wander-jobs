@@ -21,6 +21,7 @@
     "type": "git",
     "url": "git+https://github.com/sahilxkhadka/wander-jobs.git"
   },
+  "homepage": "https://jobs.wanderpx.com",
   "bugs": "https://github.com/sahilxkhadka/wander-jobs/issues",
   "type": "module",
   "scripts": {

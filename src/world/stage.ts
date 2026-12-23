@@ -95,6 +95,7 @@ export class Stage {
   private rush = 0 // how fast the pointer has been going, 0 to 1
   floor = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), floorMat)
   private cur: number[] | null = null
+  private frame: ((s: Stage) => Shot) | null = null // a picture brings its own
   private raf = 0
   private last = 0
   private log: number[] = []
@@ -322,7 +323,7 @@ export class Stage {
       if (w > 0.005 || x === s) x.tick?.(dt, this, w)
     }
     // Camera.
-    const to = this.solve(s.shot(this))
+    const to = this.solve((this.frame ?? s.shot)(this))
     if (!this.cur || this.snap || this.calm) {
       this.cur = to
       this.snap = false
@@ -379,6 +380,48 @@ export class Stage {
   run(sec: number) {
     for (let t = 0; t < sec; t += 1 / 40) this.step(1 / 40)
     this.draw()
+  }
+  // Takes a picture of a scene as it looks once everyone has arrived, twice as sharp as asked for so edges come out
+  // smooth. It all happens between two frames: whoever is watching sees nothing move.
+  photo<T>(id: string, W: number, H: number, shot: (s: Stage) => Shot, use: (picture: HTMLCanvasElement) => T): T {
+    const scene = this.scenes.find((x) => x.id === id)!
+    const c = this.crowd
+    const own = { ...this }
+    const on = new Map(this.on)
+    const light = this.sun.clone()
+    const night = env.uNight.value
+    const colors = [env.uFloor, env.uShade, env.uCast].map((u) => u.value.clone())
+    const crowd = c.keep()
+    const extra = this.world.children.filter(
+      (o) => o !== this.floor && o !== c.people.group && !this.scenes.some((x) => x.group === o),
+    )
+    const seen = extra.map((o) => o.visible)
+    const step = Stage.prototype.step
+    try {
+      Object.assign(this, { W, H, mob: true, edge: 0, calm: true, ptr: null, rush: 0, scene, frame: shot })
+      for (const x of this.scenes) this.on.set(x, x === scene ? 1 : 0)
+      for (const o of extra) o.visible = false
+      c.dress(scene.floor)
+      c.gather()
+      // A whole second at a time is enough for every pose, colour and light to settle.
+      for (let i = 0; i < 5; i++) step.call(this, 1, false)
+      this.gl.setPixelRatio(2)
+      this.gl.setSize(W, H, false)
+      this.draw()
+      return use(this.canvas)
+    } finally {
+      Object.assign(this, own)
+      this.on = on
+      this.sun.copy(light)
+      env.uNight.value = night
+      ;[env.uFloor, env.uShade, env.uCast].forEach((u, i) => u.value.copy(colors[i]))
+      extra.forEach((o, i) => (o.visible = seen[i]))
+      c.restore(crowd)
+      this.sharp()
+      this.gl.setSize(this.W, this.H, false)
+      step.call(this, 0)
+      this.draw()
+    }
   }
   project(v: THREE.Vector3) {
     V.copy(v).project(this.cam)

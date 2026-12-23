@@ -56,6 +56,7 @@ import {
   useLow,
   useMob,
 } from "./kit"
+import { Share, Star } from "./share"
 import { Roadmap } from "./roadmap"
 import { roadmapAt, ROADMAPS } from "../data/roadmaps"
 import { findMe, planFor, setOnFound } from "./move"
@@ -335,6 +336,11 @@ export function Years() {
                 >
                   {total}
                 </span>
+                {end && (
+                  <Share className="mb-1.5 ml-auto h-11 rounded-full bg-white px-5 text-[1rem] font-bold text-ink hover:bg-you sm:hidden">
+                    Share
+                  </Share>
+                )}
               </h2>
             )}
             <div className="mt-3 max-w-[40ch] sm:mt-6 sm:text-[1.25rem]" aria-live="polite">
@@ -364,10 +370,16 @@ export function Years() {
               )}
             </div>
             {end && (
-              <Rise on className="mt-4 hidden sm:block short:hidden">
-                <Button onClick={() => goTo("ask")} className={cn(pill, "bg-white text-ink hover:bg-you")}>
+              <Rise on className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-4">
+                <Button
+                  onClick={() => goTo("ask")}
+                  className={cn(pill, "bg-white text-ink hover:bg-you max-sm:hidden short:hidden")}
+                >
                   Ask them about it <ArrowRight />
                 </Button>
+                <Share className="font-semibold underline decoration-2 underline-offset-4 hover:text-you max-sm:hidden">
+                  Share my result
+                </Share>
               </Rise>
             )}
           </div>
@@ -1249,6 +1261,7 @@ const copyText = async (text: string) => {
     return ok
   }
 }
+const small = "max-sm:h-11 max-sm:px-4 max-sm:text-[1rem]" // so that two buttons fit side by side on a phone
 export function Next() {
   const mob = useMob()
   const slim = useLow() || mob
@@ -1309,22 +1322,30 @@ export function Next() {
                 <Title on={on} className="text-[2.4rem]! sm:text-[min(7vw,12svh)]!">
                   See you in 2032
                 </Title>
-                <Rise on={on} className="mt-4 flex flex-wrap gap-3">
-                  <Button onClick={copy} className={pill}>
-                    {copied ? "Copied" : "Copy my five steps"}
+                <Rise on={on} className="mt-4 flex flex-wrap gap-3 max-sm:gap-2">
+                  <Share className={cn(pill, small, "bg-ink text-white hover:bg-white hover:text-ink")}>
+                    Share my result
+                  </Share>
+                  <Button onClick={copy} className={cn(pill, small, "bg-white text-ink hover:bg-you")}>
+                    {copied ? "Copied" : "Copy my steps"}
                   </Button>
                   {way && (
-                    <Roadmap id={way} className="h-13 border-2 border-ink hover:bg-ink hover:text-white sm:h-13" />
+                    <Roadmap
+                      id={way}
+                      brief
+                      className="border-2 border-ink max-sm:px-4 hover:bg-ink hover:text-white sm:h-13"
+                    />
                   )}
                   <Button
                     onClick={() => {
                       put({ end: false, done: [] })
                       goTo("start")
                     }}
-                    className={cn(pill, "bg-white text-ink hover:bg-you")}
+                    className={cn(pill, small, "bg-white text-ink hover:bg-you")}
                   >
                     Start again
                   </Button>
+                  <Star className="max-sm:px-4 sm:h-13" />
                 </Rise>
               </>
             ) : (

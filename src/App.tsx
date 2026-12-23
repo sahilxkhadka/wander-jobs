@@ -8,6 +8,7 @@ import { SCENES } from "./world/all"
 import { agentJob } from "./world/scenes"
 import { above, an, Bubble, goTo, gsap, Pin, ScrollTrigger, setJump, stage, useGSAP } from "./ui/kit"
 import { Move, useDrop } from "./ui/move"
+import { Star } from "./ui/share"
 import { Ask, Employers, FindJob, Laptop, LineUp, Next, Night, Start, World, Years } from "./ui/panels"
 
 const STOPS: [string, string][] = [
@@ -325,6 +326,8 @@ function Notes() {
           . This is an independent summary and isn’t connected to the Forum. The country guess on the globe comes from
           your browser’s clock and stays in your browser.
         </p>
+        <p>The whole site is open source, so you can check all of this yourself, or make it better.</p>
+        <Star className="justify-self-start" />
       </DialogContent>
     </Dialog>
   )

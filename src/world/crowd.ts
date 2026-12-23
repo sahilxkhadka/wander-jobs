@@ -186,6 +186,34 @@ export class Crowd {
       this.dirty = 1.2
     }
   }
+  // For a picture: everyone lets go of what they were doing, and picks it up again afterwards.
+  keep() {
+    return {
+      all: this.all.map((a) => ({ ...a })),
+      shirts: this.wear.map((w) => [w.shirt.clone(), w.t.clone()]),
+      self: { time: this.time, dirty: this.dirty, floor: this.floor, grab: this.grab },
+      eye: this.eye.clone(),
+      pointer: { ...this.pointer },
+    }
+  }
+  gather() {
+    this.grab = null
+    for (const a of this.all) {
+      Object.assign(a, { still: false, held: false, air: false, look: 0, tf: null, pose: "idle", act: "", actT: 0 })
+      a.y = a.ty = a.vx = a.vy = a.vz = 0
+    }
+  }
+  restore(was: ReturnType<Crowd["keep"]>) {
+    this.all.forEach((a, i) => Object.assign(a, was.all[i]))
+    this.wear.forEach((w, i) => {
+      w.shirt.copy(was.shirts[i][0])
+      w.t.copy(was.shirts[i][1])
+    })
+    Object.assign(this, was.self)
+    this.dirty = Math.max(this.dirty, 0.01) // the shirts have to be painted back
+    this.eye.copy(was.eye)
+    Object.assign(this.pointer, was.pointer)
+  }
   // Seat numbers: you always get the first one.
   seat(i: number) {
     return i === this.you ? 0 : i < this.you ? i + 1 : i

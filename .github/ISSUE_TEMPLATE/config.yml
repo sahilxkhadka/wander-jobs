@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/sahilxkhadka/wander-jobs/discussions
+    about: For anything that isn't a bug or a clear suggestion yet.
+  - name: Report a security or privacy problem
+    url: https://github.com/sahilxkhadka/wander-jobs/security/advisories/new
+    about: Only the maintainer can see it.

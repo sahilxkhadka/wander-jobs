@@ -1,0 +1,219 @@
+=== short
+Rita Shah
+Web developer, Pokhara
+rita@example.com
+4 years of React, TypeScript and CSS
+Built online shops at Daraz since 2022
+BSc CSIT, 2021
+=== student
+Nima Sherpa
+nima.sherpa@example.com | 98xxxxxxxx | github.com/nimas
+Education
+BSc Computer Science, Kathmandu University, 2023 to 2027 (expected)
+Projects
+Bus tracker app in Flutter and Firebase
+Weather station with Arduino
+Skills
+Python, Dart, C++, Git
+Languages
+Nepali, English
+=== noheads
+Tomas Novak
+Prague · tomas@example.com · +420 555 010 203
+Senior accountant with 14 years in retail and logistics.
+Controller, Alza, 2019 - now
+Ran the monthly close for six companies and cut it from ten days to four
+Accountant, Kaufland, 2012 - 2019
+Prepared VAT returns and yearly accounts
+Prague University of Economics, 2007 - 2012
+Excel, SAP, Power BI, Czech, English, German
+=== spanish
+Lucía Fernández
+lucia@example.com · Madrid
+Perfil
+Desarrolladora web con seis años de experiencia en React y Node.js.
+Experiencia laboral
+Desarrolladora frontend, Idealista, enero 2021 - actualidad
+Diseñé la nueva página de búsqueda y reduje el tiempo de carga un 40 %
+Desarrolladora junior, Cabify, 2018 - 2020
+Formación
+Grado en Ingeniería Informática, Universidad Politécnica de Madrid, 2014 - 2018
+Habilidades
+JavaScript, TypeScript, SQL, Git
+Idiomas
+Español, inglés
+=== german
+Lebenslauf
+Jonas Weber
+jonas@example.com, Berlin
+Berufserfahrung
+seit 03/2020 Softwareentwickler, Zalando SE, Berlin
+Entwicklung von Microservices in Java und Kotlin
+09/2016 - 02/2020 Junior Entwickler, SAP
+Ausbildung
+2012 - 2016 Bachelor Informatik, TU Berlin
+Kenntnisse
+Java, Kotlin, SQL, Docker
+Sprachen
+Deutsch, Englisch
+=== french
+Camille Laurent
+camille@example.com - Lyon
+Expérience professionnelle
+Analyste de données, Decathlon, depuis 2022
+Tableaux de bord Power BI pour 40 magasins
+Assistante marketing, Leroy Merlin, 2019 - 2022
+Formation
+Master Statistiques, Université Lyon 1, 2017 - 2019
+Compétences
+SQL, Python, Excel, Power BI
+Langues
+Français, anglais
+=== prose
+I'm Dawa, a support engineer in Kathmandu. Since 2021 I've worked at Vianet, where I fix internet problems for about 60 customers a day and train new colleagues. Before that, from 2018 to 2021, I repaired laptops at a small shop in New Road. I have a diploma in computer engineering from CTEVT (2018). I know Windows, basic networking, Cisco routers and a little Python. You can reach me at dawa@example.com.
+=== pasted
+Data analyst with 3 years experience in SQL, Excel, Power BI and Python. Worked at Ncell and Foodmandu on sales reports and customer churn. Bachelor in statistics from Tribhuvan University.
+=== academic
+Curriculum Vitae
+Prof. Elena Rossi
+Department of Physics, University of Padua
+elena.rossi@example.edu
+Academic appointments
+2018 - present Full Professor, University of Padua
+2010 - 2018 Associate Professor, University of Trento
+2006 - 2010 Postdoctoral researcher, CERN
+Education
+2006 PhD in Physics, University of Bologna
+2002 MSc in Physics, University of Bologna
+Selected publications
+Rossi E., Bianchi L. (2023). Muon tracking with graph networks. Physical Review D 107.
+Rossi E. et al. (2020). Fast triggers. Nuclear Instruments and Methods 954.
+Grants
+2021 ERC Consolidator Grant, 1.9 million euros
+Teaching
+Statistical methods for physicists, 2018 - 2026
+Invited talks
+CHEP 2024, Krakow
+=== chef
+Marco Silva
+Head chef
+marco@example.com 07700 900123
+Profile
+Calm chef with 15 years in busy kitchens.
+Employment
+Head Chef, The Harbour, Bristol. May 2018 to present
+Lead a team of 9 and plan the menu each season
+Sous Chef, Olive Tree. 2012 to 2018
+Commis Chef, Hotel Lisboa. 2009 to 2012
+Certificates
+Food hygiene level 3
+References available on request
+=== twocol
+Projects
+Khalti clone, a wallet app with 2,000 test users
+Skills
+Kotlin
+Jetpack Compose
+SQL
+Languages
+Nepali, English, Hindi
+PRAMOD KHADKA
+Android Developer
+pramod@example.com
+Kathmandu
+Experience
+Yarsa Labs
+Android Developer
+Jan 2023 - Present
+Ship a new version of a card game every two weeks to 5 million players
+Education
+BE Computer, Pulchowk Campus
+2018 - 2022
+=== linkedinpdf
+Contact
+www.linkedin.com/in/example
+Top Skills
+Leadership
+Scrum
+Budgeting
+Reshma Thapa
+Project Manager at Subisu
+Kathmandu, Bagmati, Nepal
+Summary
+I bring people and plans together.
+Experience
+Subisu
+Project Manager
+August 2020 - Present (6 years 5 months)
+WorldLink
+Project Coordinator
+June 2016 - July 2020 (4 years 2 months)
+Education
+Kathmandu University School of Management
+MBA (2014 - 2016)
+=== nepali_biodata
+BIO-DATA
+Name: Ganesh Bahadur Thapa
+Father's name: Hari Bahadur Thapa
+Date of birth: 2051/04/12
+Permanent address: Butwal-8, Rupandehi
+Marital status: Married
+Mobile: 98570xxxxx
+Education
+SLC, Kanti High School, 2067
++2 Management, 2069
+Work experience
+Storekeeper, Jagdamba Steel, 2071 to 2078
+Driver, Butwal Traders, 2078 to present
+I hereby declare that the above information is true.
+=== federal
+JAMES CARTER
+Denver, CO | 303-555-0111 | jcarter@example.com
+SUMMARY OF QUALIFICATIONS
+Logistics leader with 20 years in the U.S. Army and private industry.
+PROFESSIONAL EXPERIENCE
+Operations Manager, Amazon, Denver, CO 04/2018 - Present
+• Oversee 180 staff across three shifts
+• Cut late trucks by 35%
+Platoon Sergeant, U.S. Army 06/1998 - 03/2018
+• Responsible for training and safety of 40 soldiers
+EDUCATION AND TRAINING
+BS, Business, Colorado Technical University, 2017
+=== freelancer
+Sofia Marin, illustrator and motion designer
+Barcelona / sofia@example.com / behance.net/example
+I draw things that move.
+Clients
+Netflix, 2024: title sequence for a children's series
+Spotify, 2023: twelve animated covers
+El País, 2021 to 2023: weekly illustration
+Studied graphic design at EINA, 2015 to 2019
+After Effects, Procreate, Cinema 4D
+=== nurse
+Aline Moreau RN
+aline@example.com
+Registered nurse, intensive care
+City Hospital, 2016 to now
+Night shifts, 12 beds, trained 8 new nurses
+St Mary's Clinic, 2013 to 2016
+BSc Nursing 2013
+Licence number 55123
+=== devshort
+Kiran Bista - Backend Dev
+Go / Postgres / AWS
+2022-now: eSewa, payments team
+2019-2022: Leapfrog, internal tools
+2015-2019: BSc CSIT, Trichandra
+kiran@example.com
+=== careerbreak
+Hannah Lee
+Marketing | Leeds | hannah@example.com
+Returning to work after four years at home with my children.
+Key skills
+Writing, social media, event planning
+Career history
+Marketing Officer, Leeds Museums, March 2015 to June 2022
+Planned 30 events a year and doubled newsletter readers
+Marketing Assistant, Yorkshire Water, 2012 to 2015
+Education
+BA English, University of Hull, 2012

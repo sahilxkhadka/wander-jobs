@@ -1,0 +1,28 @@
+name: Something is broken
+description: The site doesn't do what it should, looks wrong or runs slowly.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you saw, and what you expected. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which part of the site?
+      placeholder: Finding my sign, the globe, dropping a CV...
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Pixel 9, Chrome 145
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Errors from the browser console
+      render: text

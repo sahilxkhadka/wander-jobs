@@ -1,0 +1,332 @@
+=== teacher | -
+Maya Rai
+Secondary school maths teacher
+PROFILE
+Patient teacher who enjoys making hard things simple.
+WORK EXPERIENCE
+Maths Teacher, Sunrise School, Lalitpur — April 2016 to present
+- Teach algebra and statistics to classes of 35 pupils aged 13 to 16
+- Built a shared spreadsheet that tracks every pupil's marks and shows who is falling behind
+- Trained six colleagues to use Google Classroom when the school moved online in 2020
+- Organised the yearly science fair for 400 visitors
+EDUCATION
+B.Ed Mathematics, Tribhuvan University, 2012 - 2016
+SKILLS
+Excel, Google Classroom, public speaking, Nepali, English
+=== nurse | -
+Jonas Weber
+Registered Nurse
+Experience
+City Hospital, Intensive care 2014 – 2024
+Registered nurse
+Cared for up to six patients per shift and explained treatments to their families
+Checked and corrected patient records before each handover
+Trained new nurses and planned the monthly shift schedule for a team of 18
+Helped move the ward from paper charts to an electronic record system
+Education
+Diploma in Nursing 2011 - 2014
+=== accountant | -
+PRIYA SHAH - Senior Accountant
+Summary: 8 years in accounting for retail companies.
+Professional Experience
+Senior Accountant, Hillside Traders (2019-Present)
+Close the books each month, prepare balance sheets and payroll for 120 employees
+Rebuilt the monthly report in Excel with Power Query, which cut two days of work
+Prepare for the yearly audit and answer auditors' questions
+Accountant, Blue Mart (2016-2019)
+Handled invoices, reconciliation and VAT returns in Tally
+Certifications: ACCA
+=== marketing | -
+Leo Martin
+Digital Marketing Specialist
+Experience
+Digital Marketing Specialist at Greenleaf (Mar 2020 - Present)
+• Run Google Ads and email campaigns with a budget of $200,000 a year
+• A/B test landing pages; raised sign-ups by 35%
+• Built a Looker dashboard that shows what each campaign brings in
+Social Media Manager at Cafe Nine (2017 - 2020)
+• Wrote posts and made short videos in Canva and Premiere Pro
+Skills: SEO, Google Analytics, HubSpot, copywriting, basic HTML
+=== graphic | gd
+ELLA NOVAK
+Graphic Designer
+10 years of posters, packaging and brand work.
+Freelance Graphic Designer | 2018 – now
+Logos, menus and packaging for over 60 small businesses
+Use Midjourney for first ideas, then finish by hand in Illustrator
+Graphic Designer, Print House | 2014 – 2018
+Laid out magazines in InDesign; prepared files for print
+Tools: Photoshop, Illustrator, InDesign, After Effects
+=== ux | ux
+Tomás Vega
+Product Designer (UX)
+Experience
+Product Designer, BankApp, 2021–present
+- Interviewed 40 customers and redesigned the loan application, drop-off fell by 22%
+- Maintain the design system in Figma with 3 other designers
+- Run usability tests every two weeks and present results to product managers
+UX Designer, Agency North, 2018–2021
+- Wireframes, prototypes and accessibility reviews for 12 clients
+Education: MA Interaction Design
+=== web | web
+Bikash Thapa
+Frontend Developer
+Work experience
+Frontend Developer, Himal Soft | Jan 2022 - Present
+Build pages in React and TypeScript for a travel booking site
+Improved loading time from 6 s to 1.8 s
+Work with designers in Figma and review pull requests on GitHub
+Web Developer, freelance | 2019 - 2021
+Made WordPress sites for 25 local shops
+Skills: HTML, CSS, JavaScript, React, Next.js, Tailwind, Git, Jest
+=== mobile | swe
+Android Developer with 4 years experience
+Experience
+Android Developer, RideNow (2021 - Present)
+Develop the driver app in Kotlin with Jetpack Compose, 500k downloads
+Integrated payment SDKs and maps through REST APIs
+Unit tests with JUnit, releases through GitHub Actions
+Skills: Kotlin, Java, Android Studio, Firebase, SQL, Git
+=== backend | swe
+Sofia Rossi
+Senior Software Engineer
+Senior Software Engineer, Paylane, 2020 – Present
+- Designed microservices in Java and Spring Boot that handle 3 million payments a day
+- Moved the billing service to AWS with Docker and Kubernetes
+- Mentor two junior engineers, on-call one week in five
+Software Engineer, Datacom, 2016 – 2020
+- Built REST APIs in Java, PostgreSQL and Kafka
+- Wrote integration tests and set up Jenkins pipelines
+Education
+MSc Computer Science
+=== student | swe
+Anil Gurung
+Final year Computer Engineering student
+Education
+BE Computer Engineering, Pokhara University, 2022 - 2026
+Projects
+Hostel finder: web app with Django and PostgreSQL, used by 300 students
+Leaf disease detection with TensorFlow on phone photos
+Line-following robot with Arduino, second place at the college robotics contest
+Skills
+Python, C++, HTML, CSS, SQL, Git, Arduino
+Interests
+Football, chess
+=== analyst | da
+Hanna Berg
+Data Analyst
+Experience
+Data Analyst, Nordic Foods, 2020-now
+Write SQL and Python to find out why customers leave
+Built Power BI dashboards used by 60 managers
+Ran the price test in 14 stores and worked out whether the effect was real
+Junior Analyst, 2018-2020
+Weekly sales reports in Excel
+Education: BSc Economics
+=== mle | ai
+Wei Chen
+Machine Learning Engineer
+Experience
+Machine Learning Engineer, VisionAI (2021 - Present)
+Trained object detection models in PyTorch and served them with FastAPI on Kubernetes
+Built an LLM assistant with LangChain over 20,000 support documents
+Set up MLflow to compare experiments and watch models in production
+Data Scientist, RetailCo (2019 - 2021)
+Demand forecasting with XGBoost, Python and SQL
+=== dataeng | de
+Data Engineer — Lagos
+EXPERIENCE
+Data Engineer @ Kora Bank | 2021 → Present
+* Airflow and dbt pipelines feeding a Snowflake warehouse
+* Kafka streams for fraud alerts, Spark jobs over 4 TB a day
+* Python, SQL, Terraform, AWS
+ETL Developer @ Zenith | 2018 - 2021
+* SSIS packages and stored procedures in SQL Server
+=== devops | ops
+DevOps Engineer
+2019 - Present DevOps Engineer, StreamBox
+Run 40 services on Kubernetes in AWS
+Wrote Terraform for all environments; releases went from weekly to daily with GitLab CI
+Prometheus and Grafana alerts, on-call rota
+2016 - 2019 System Administrator, UniNet
+Linux servers, Bash scripts, backups, DNS
+=== sysadmin | sys
+System Administrator
+Work history
+System Administrator, District Hospital, 2015 - present
+Look after 60 Windows and Linux servers, VMware and Active Directory
+Installed the new network with Cisco switches and FortiGate firewalls
+Wrote PowerShell scripts that create user accounts by themselves
+=== support | ict
+Amina Yusuf
+IT Support Technician
+Experience
+IT Support Technician, Coastal College, 2021 to date
+Reset passwords, repair laptops and set up classrooms for 900 students and staff
+Answer about 30 tickets a day in Freshdesk
+Wrote short guides so people can fix common problems themselves
+Shop assistant, PhoneWorld, 2019 to 2021
+Sold and repaired mobile phones
+Education: Diploma in IT, CompTIA A+
+=== secman | sec
+Head of Information Security
+Experience
+Head of Information Security, InsureCo, 2019 - Present
+Lead a team of 9, own the security budget and report to the board
+ISO 27001 certification, GDPR, supplier risk assessments
+Wrote the company rules for using AI tools
+Security Analyst, InsureCo, 2014 - 2019
+SIEM monitoring in Splunk, incident response, phishing training for staff
+CISSP, CISM
+=== soc | info
+SOC Analyst
+Experience
+SOC Analyst, NetGuard, Jun 2022 - Present
+Watch Splunk and CrowdStrike alerts in a 24/7 team
+Investigated 200 phishing cases and wrote reports
+Network Technician, 2019 - 2022
+Installed routers, switches and Wi-Fi in offices
+Certificates: Security+, CEH, CCNA
+=== robotics | rob
+Robotics Engineer
+Experience
+Robotics Engineer, WarehouseBots, 2020 - Present
+C++ and ROS2 software for autonomous mobile robots, SLAM and path planning
+Tested navigation in Gazebo and on the warehouse floor
+Embedded Engineer, 2017 - 2020
+STM32 firmware for motor drivers, PCB bring-up
+MSc Mechatronics
+=== iot | iot
+Embedded Systems Engineer
+Experience
+Embedded Systems Engineer, AgriSense, 2019 - now
+Wrote C firmware for ESP32 soil sensors that report over LoRaWAN and MQTT
+Designed the PCB in KiCad
+Sent readings to AWS IoT and a small web dashboard
+=== pm | pm
+Project Manager
+Experience
+IT Project Manager, City Council, 2018 - Present
+Delivered a 14 month citizen portal project on time and 5% under budget
+Coordinate 3 vendors, 25 people and weekly steering meetings
+Scrum master for the web team, Jira and Confluence
+Project Coordinator, BuildRight, 2014 - 2018
+PMP, PRINCE2
+=== product | prod
+Product Manager
+Experience
+Product Manager, LearnUp (EdTech), 2021 - Present
+Own the roadmap for the mobile app, 200k monthly users
+Talked with 100 teachers and parents, cut three features and launched two that doubled retention
+Work with 6 engineers in two week sprints
+Business Analyst, 2017 - 2021
+Collected requirements and wrote user stories
+=== physicist | -
+Dr Ingrid Holm
+Postdoctoral researcher in physics
+Education
+PhD Physics, 2015 - 2019
+Experience
+Researcher, University of Oslo, 2019 - 2025
+Simulated particle showers in Python and C++ on a computing cluster
+Analysed detector data with Bayesian statistics, 11 publications
+Supervised four master students and taught first-year mechanics
+=== journalist | -
+Journalist
+Experience
+Reporter, Daily Post, 2013 - 2023
+Covered city politics, wrote two stories a day under deadline
+Used spreadsheets and public records to show where road money went
+Edited the work of four younger reporters
+Interviewed hundreds of people from ministers to street sellers
+=== warehouse | -
+Warehouse worker
+Experience
+Warehouse Supervisor, FastShip, 2017 - Present
+Lead a shift of 12 pickers and plan daily routes
+Cut packing mistakes by half with a simple checklist
+Started as a packer, promoted twice
+Forklift licence
+=== callcenter | -
+Customer Service Representative
+Experience
+Customer Service Representative, TelcoOne call centre, 2020 - Present
+Answer 80 calls a day about bills and broken internet connections
+Guide customers through restarting and setting up their routers
+Trained 15 new colleagues
+Skills: Zendesk, English, Hindi
+=== hr | -
+HR Manager
+Experience
+HR Manager, Textile Group, 2015 - Present
+Hired 200 people a year and ran onboarding
+Introduced Workday and trained 40 managers to use it
+Made sure contracts and working hours follow labour law
+Payroll with the finance team
+=== civil | -
+Civil Engineer
+Experience
+Site Engineer, RoadWorks Ltd, 2016 - Present
+Planned and supervised a 12 km road project with 60 workers
+Drew bridge parts in AutoCAD and checked calculations
+Kept suppliers, costs and safety inspections on track
+=== qa | qa
+Test Engineer
+Experience
+QA Engineer, ShopFast, 2019 - Present
+Manual and regression testing for web and Android
+Automated 300 checks with Selenium and Java, run in Jenkins
+Wrote SQL to prepare test data
+ISTQB certified
+=== fintech | fin
+Backend developer (payments)
+Experience
+Software Developer, eWallet Nepal, 2019 - Present
+Built the payment gateway integration with banks, KYC checks and settlement reports
+Node.js, PostgreSQL, Redis, Docker
+PCI DSS audit preparation
+=== fullstack | fs
+Full Stack Developer
+Experience
+Full Stack Developer, 2018 - Present
+React front end, Node.js and MongoDB back end for a clinic system
+Deploys with Docker and GitHub Actions on AWS
+Wrote Cypress tests, reviewed code
+=== dba | dba
+Oracle Database Administrator
+Experience
+Database Administrator, TeleNet, 2010 - Present
+RMAN backups, Data Guard, performance tuning for 30 Oracle databases
+Shell scripts for nightly jobs
+=== bi | bi
+BI Developer
+Experience
+BI Developer, Hotel Group, 2019 - Present
+Power BI reports for 45 hotels, SQL Server, SSAS cubes
+Meet with department heads to agree what each number means
+=== math | math
+Actuary
+Experience
+Actuarial Analyst, LifeSure, 2018 - Present
+Pricing models in R, probability and survival analysis
+Explain results to managers without a maths background
+=== transform | dt
+Head of Digital
+Experience
+Digital Transformation Lead, Ministry of Health, 2017 - Present
+Moved 60 clinics from paper to one digital record and brought 2,000 staff along
+Built the business case and managed vendors
+SAP rollout, change management
+=== chain | bc
+Blockchain Developer
+Experience
+Smart contract developer, DeFi Labs, 2021 - Present
+Solidity contracts holding $40M, Hardhat tests, audits with outside firms
+React front end with ethers.js
+=== automation | auto
+RPA Developer
+Experience
+RPA Developer, Logistics AG, 2020 - Present
+UiPath robots that read invoices and book them in SAP, saves 900 hours a month
+Python scripts and Power Automate flows
+Talk with office teams to find what to automate next

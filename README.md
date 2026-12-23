@@ -1,0 +1,73 @@
+<div align="center">
+
+# Wander Jobs
+
+**See what happens to your tech job by 2032, acted out by 100 little people.**
+
+![The crowd forms the number 2032, holds up job signs, loses 10 people and gains 18, then lines up behind someone's CV](docs/demo.webp)
+
+[![Check](https://github.com/sahilxkhadka/wander-jobs/actions/workflows/check.yml/badge.svg)](https://github.com/sahilxkhadka/wander-jobs/actions/workflows/check.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-ff4f2e)](LICENSE)
+[![Pull requests welcome](https://img.shields.io/badge/pull_requests-welcome-2a49f5)](CONTRIBUTING.md)
+
+</div>
+
+The World Economic Forum's Future of Jobs Report 2027 is 345 pages long, and most of it isn't about people who work in tech. Wander Jobs is the part that is. No charts and no dashboards: a crowd acts out every number, and **the one in yellow is you**.
+
+Then drop your CV. The crowd lines up by how long it would take you to learn each job, and every job comes with a five-step plan and a link to its roadmap on [roadmap.sh](https://roadmap.sh).
+
+**Your CV never leaves your browser.** There is no server, no account, no tracking and no AI service behind it, so it's free to use and free to run.
+
+|                                                                                         |                                                                                                    |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| ![28 people holding up job signs](docs/signs.jpg) **Find your job** in the crowd        | ![A sun at the end of its path, and a crowd of 108](docs/years.jpg) **Drag the sun** to 2032       |
+| ![Little people standing on a globe](docs/world.jpg) **Spin the world** to your country | ![Jobs lined up by months of learning](docs/cv.jpg) **Drop your CV** and see who you could be next |
+
+## Run it
+
+You need [Node](https://nodejs.org) 22.18 or newer.
+
+```sh
+git clone https://github.com/sahilxkhadka/wander-jobs.git
+cd wander-jobs
+npm install
+npm run dev
+```
+
+There is nothing else to set up: no keys, no database, no `.env` file.
+
+## Put your own copy online
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsahilxkhadka%2Fwander-jobs)
+
+The build is a folder of plain files, so any other host works too. Run `SITE_URL=https://example.com npm run build` and upload `dist/`. The address is only used for link previews.
+
+## Help build it
+
+You don't need to know 3D to help. Some of the most useful changes are a single line: a skill the CV reader doesn't know yet, a better roadmap for a job, or a sentence that could be clearer. [CONTRIBUTING.md](CONTRIBUTING.md) has short recipes for those, and a list of good places to start.
+
+- Something broken, or a CV read wrong? [Open an issue](https://github.com/sahilxkhadka/wander-jobs/issues/new/choose).
+- A question or a rough idea? [Start a discussion](https://github.com/sahilxkhadka/wander-jobs/discussions).
+- Curious how a CV gets read without a server, or how the crowd runs on a slow laptop? Read [how it works](docs/HOW-IT-WORKS.md).
+
+If the site helped you, a star helps other people find it.
+
+## Made with
+
+[React](https://react.dev), [Three.js](https://threejs.org), [GSAP](https://gsap.com), [shadcn/ui](https://ui.shadcn.com), [Magic UI](https://magicui.design), [Tailwind CSS](https://tailwindcss.com) and [Vite](https://vite.dev). CVs are read with [PDF.js](https://mozilla.github.io/pdf.js/) and a small copy of the open model [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M).
+
+## Where the numbers come from
+
+Every number is from the World Economic Forum's [Future of Jobs Report 2027](https://www.weforum.org/reports/the-future-of-jobs-report-2027/), with its page number next to it. The job counts were measured from a chart on page 24 that prints no numbers, so allow about one either way. The matches, the months of learning and the plans are this project's own estimates, not the report's.
+
+This is an independent project. It isn't connected to the World Economic Forum or to roadmap.sh.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE): use it, change it and share it. Three things in here have their own terms:
+
+- The report belongs to the World Economic Forum. Only its figures are used here, in our own words.
+- The country names and regions in `src/data/geo.json` come from [world-countries](https://github.com/mledoze/countries), under the ODbL.
+- GSAP is free to use, under [its own licence](https://gsap.com/standard-license).
+
+[THIRD-PARTY.txt](THIRD-PARTY.txt) lists all the open source work this is built with. Thank you to everyone who made it.

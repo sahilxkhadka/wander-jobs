@@ -1,0 +1,37 @@
+name: My CV was read wrong
+description: The site missed something in a CV, suggested an odd job, or turned the CV away.
+labels: [cv]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please don't attach a real CV.** Issues are public. Change the names, companies and dates, or paste only the lines that went wrong.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - It wasn't accepted as a CV
+        - It missed or misread something I can do
+        - It got my job title or years wrong
+        - The suggested jobs don't make sense
+        - Another kind of document was accepted
+    validations:
+      required: true
+  - type: textarea
+    id: lines
+    attributes:
+      label: The lines that went wrong, with private details changed
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it have said?
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: File type and language
+      placeholder: PDF from Google Docs, English

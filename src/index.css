@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.never *));
+/* Narrow or upright screens get the phone layout. A phone held sideways gets the wide one. state.ts has the same rule. */
+@custom-variant sm (@media ((min-width:700px) and (min-aspect-ratio:9/10)) or ((min-width:560px) and (min-aspect-ratio:3/2)));
+@custom-variant short (@media (((min-width:700px) and (min-aspect-ratio:9/10)) or ((min-width:560px) and (min-aspect-ratio:3/2))) and (max-height:520px));
+@custom-variant max-sm (@media not (((min-width:700px) and (min-aspect-ratio:9/10)) or ((min-width:560px) and (min-aspect-ratio:3/2))));
+:root {
+  color-scheme: light;
+  --ink: #1b1330;
+  --you: #ffd11a;
+  --fg: #1b1330;
+  --soft: rgb(27 19 48/0.78);
+  --radius: 1rem;
+  --background: #fff;
+  --foreground: #1b1330;
+  --card: #fff;
+  --card-foreground: #1b1330;
+  --popover: #fff;
+  --popover-foreground: #1b1330;
+  --primary: #1b1330;
+  --primary-foreground: #fff;
+  --secondary: #efecf6;
+  --secondary-foreground: #1b1330;
+  --muted: #e6e2f0;
+  --muted-foreground: #5b5470;
+  --accent: #ffd11a;
+  --accent-foreground: #1b1330;
+  --destructive: #c4321a;
+  --border: #dcd7e8;
+  --input: #dcd7e8;
+  --ring: #1b1330;
+}
+@theme inline {
+  --font-sans: "Mona Sans Variable", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-you: var(--you);
+  --animate-rippling: rippling var(--duration) ease-out;
+  @keyframes rippling {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+}
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scrollbar-width: none;
+    font-size: clamp(0.75rem, calc(0.5rem + min(0.55vw, 0.93svh)), 1.65rem);
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--fg);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    font-weight: 500;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.5s;
+  }
+  button {
+    cursor: pointer;
+  }
+  h1,
+  h2 {
+    font-weight: 800;
+    font-stretch: 122%;
+    line-height: 0.96;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 3px;
+  }
+}
+.light {
+  --fg: #fff;
+  --soft: rgb(255 255 255/0.86);
+}
+@layer components {
+  .title {
+    font-size: min(4.7vw, 8.3svh);
+  }
+  .big {
+    font-weight: 850;
+    font-stretch: 125%;
+    letter-spacing: -0.045em;
+    line-height: 0.8;
+    font-variant-numeric: tabular-nums;
+  }
+  main {
+    pointer-events: none;
+  }
+  .panel {
+    position: fixed;
+    inset: 0;
+    height: 100svh;
+    pointer-events: none;
+    visibility: hidden;
+    color: var(--fg);
+  }
+  .panel.on {
+    visibility: visible;
+  }
+  .panel button,
+  .panel input,
+  .panel a,
+  .panel [role="slider"],
+  .panel [data-touch] {
+    pointer-events: auto;
+  }
+  .copy {
+    position: absolute;
+    left: max(1.25rem, 4.2vw);
+    right: 1.25rem;
+    top: max(1.1rem, 3.2svh);
+  }
+  .pin {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 20;
+    pointer-events: none;
+    visibility: hidden;
+    will-change: transform;
+  }
+  .say {
+    position: relative;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 1.4rem;
+    padding: 0.8rem 1.15rem 0.875rem;
+    font-weight: 600;
+    line-height: 1.32;
+    text-wrap: pretty;
+    width: max-content;
+    max-width: min(20rem, 84vw);
+  }
+  .say::after {
+    content: "";
+    position: absolute;
+    left: calc(50% + clamp(-120px, var(--tail, 0px), 120px));
+    top: calc(100% - 1px);
+    width: 26px;
+    height: 18px;
+    margin-left: -13px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 38% 100%);
+  }
+  .say[data-tail="up"]::after {
+    top: auto;
+    bottom: calc(100% - 1px);
+    clip-path: polygon(38% 0, 100% 100%, 0 100%);
+  }
+}
+.w-mask {
+  padding: 0.06em 0.03em 0.16em;
+  margin: -0.06em -0.03em -0.16em;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sr:focus-within {
+  width: auto;
+  height: auto;
+  clip-path: none;
+  z-index: 50;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+/* No WebGL: the words that float in the world line up below the headline instead. */
+.flat .panel {
+  padding: 44svh max(1.25rem, 4.2vw) 9.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.6rem 1.4rem;
+  overflow-y: auto;
+}
+.flat .pin,
+.flat .pin > div,
+.flat .pin > button {
+  position: static;
+  visibility: inherit;
+  translate: none !important;
+  padding: 0;
+}
+.flat .pin > button {
+  width: auto !important;
+}
+.flat .say::after {
+  content: none;
+}
+.flat .pin > .tag {
+  padding: 0.3em 0.8em;
+}
+.flat .copy {
+  max-width: none;
+}
+.flat .panel > .sr {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  white-space: normal;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  font-weight: 600;
+}
+@keyframes stepA {
+  0%,
+  100% {
+    transform: rotate(24deg);
+  }
+  50% {
+    transform: rotate(-24deg);
+  }
+}
+.walking .la {
+  animation: stepA 0.42s infinite ease-in-out;
+}
+.walking .lb {
+  animation: stepA 0.42s -0.21s infinite ease-in-out;
+}
+.la,
+.lb {
+  transform-origin: 14px 27px;
+}
+@media not (((min-width: 700px) and (min-aspect-ratio:9/10)) or ((min-width:560px) and (min-aspect-ratio:3/2))) {
+  @layer components {
+    .title {
+      font-size: clamp(1.85rem, 8.6vw, 3.4rem);
+    }
+  }
+  @layer base {
+    html {
+      font-size: clamp(0.94rem, calc(0.8125rem + 0.77vw), 1.25rem);
+    }
+    body {
+      font-size: 1rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

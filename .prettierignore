@@ -1,0 +1,8 @@
+dist
+package-lock.json
+public/cv
+src/data/geo.json
+src/data/places.json
+scripts/*.txt
+scripts/profiles.json
+THIRD-PARTY.txt

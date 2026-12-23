@@ -1,0 +1,82 @@
+{
+  "name": "wander-jobs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "See what the Future of Jobs Report 2027 means for your tech job, acted out by 100 little people. Drop your CV and see where you could go next.",
+  "keywords": [
+    "future-of-jobs",
+    "careers",
+    "career-change",
+    "cv",
+    "resume",
+    "roadmap",
+    "threejs",
+    "react",
+    "gsap",
+    "data-storytelling"
+  ],
+  "license": "MIT",
+  "author": "sahilxkhadka (https://github.com/sahilxkhadka)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sahilxkhadka/wander-jobs.git"
+  },
+  "bugs": "https://github.com/sahilxkhadka/wander-jobs/issues",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/cv.mjs && node scripts/licences.mjs",
+    "preview": "vite preview",
+    "check": "npm run format:check && npm run lint && npm run types && npm test",
+    "lint": "oxlint",
+    "types": "tsc --noEmit",
+    "test": "node --import ./tests/hooks.mjs --test \"tests/*.test.mjs\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "people": "node scripts/check-cv.mjs",
+    "links": "node scripts/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@gsap/react": "^2.1.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "d3-geo": "^3.1.2",
+    "fflate": "^0.8.4",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "pdfjs-dist": "^6.5.438",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rough-notation": "^0.5.1",
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.188.0",
+    "topojson-client": "^3.1.0",
+    "tw-animate-css": "^1.5.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/d3-geo": "^3.1.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "countries-and-timezones": "^3.13.0",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4",
+    "world-atlas": "^2.0.2",
+    "world-countries": "^5.1.0"
+  }
+}

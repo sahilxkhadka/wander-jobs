@@ -1,0 +1,607 @@
+=== invoice
+INVOICE
+Himal Web Studio Pvt. Ltd.
+Lalitpur, Nepal · accounts@himalweb.example · +977 1 5550100
+Invoice no. 2026-114
+Date: 12 November 2026
+Due date: 26 November 2026
+Bill to: Everest Traders, Kathmandu
+Description Qty Rate Amount
+Website design and development 1 85,000 85,000
+React front end, 40 hours 40 1,500 60,000
+Hosting (Jan 2026 - Dec 2026) 12 900 10,800
+Subtotal 155,800
+VAT 13% 20,254
+Total due NPR 176,054
+Payment by bank transfer to account 001234567890, Nabil Bank.
+Thank you for your business.
+=== receipt
+Bhatbhateni Supermarket
+Tax invoice 88231
+2026-12-02 18:22
+Milk 2 x 95.00 190.00
+Rice 5 kg 1 x 780.00 780.00
+Washing powder 1 x 340.00 340.00
+Total 1310.00
+Cash 1500.00
+Change 190.00
+Items sold 4
+Thank you, visit again
+=== coverletter
+Dear Ms Shrestha,
+I am writing to apply for the position of Frontend Developer at your company, which I saw on LinkedIn. I have six years of experience building web applications with React and TypeScript, and I have led a small team for the past two years.
+In my current role at Cloud Factory I rebuilt the customer dashboard, which cut loading times by half. Before that I worked at a startup in Pokhara where I learned to ship quickly and talk to customers.
+I would welcome the chance to discuss how my skills could help your team. My CV is attached.
+Yours sincerely,
+Sita Gurung
+sita@example.com
+=== coverletter2
+Anil Thapa
+anil.thapa@example.com | 9800000000
+12 December 2026
+Hiring Manager
+Fusemachines Nepal
+Re: Machine Learning Engineer
+Dear Hiring Manager,
+Your posting for a Machine Learning Engineer caught my attention because it combines research with products people really use. As a data scientist at a bank, I built fraud detection models in Python that saved 40 million rupees in 2025.
+I hold a master's degree in computer science from Tribhuvan University and have published two papers on speech recognition for Nepali. I enjoy explaining results to people outside my field.
+Thank you for your time and consideration. I look forward to hearing from you.
+Kind regards,
+Anil Thapa
+=== reference
+To whom it may concern
+It is my pleasure to recommend Bikash Rai, who worked with us as a software engineer from March 2021 to August 2025. During that time he designed our payment service, mentored three junior developers and was always calm under pressure.
+Bikash has excellent knowledge of Java, Spring and AWS. He would be an asset to any team, and we would gladly hire him again.
+Please contact me if you need more information.
+Sincerely,
+Rojina Maharjan
+Engineering Manager, Leapfrog Technology
+=== experienceletter
+EXPERIENCE CERTIFICATE
+Date: 5 June 2025
+This is to certify that Mr Suman Karki was employed with F1Soft International as a Senior Software Engineer from 10 July 2019 to 31 May 2025.
+During his tenure we found him sincere, honest and hardworking. His conduct was good.
+We wish him all the best for his future.
+Authorised signatory
+HR Department
+=== offerletter
+Offer of employment
+Dear Priya,
+We are pleased to offer you the position of Data Analyst at Deerwalk, starting on 1 February 2027. You will report to the Head of Analytics.
+Your gross salary will be NPR 95,000 per month. Your probation period is six months, and either party may end this agreement with 30 days' notice.
+You will be entitled to 18 days of paid leave a year, health insurance and a festival allowance.
+Please sign and return a copy of this letter by 10 January 2027.
+Sincerely,
+Human Resources
+=== jobad1
+Senior Backend Engineer
+Location: Kathmandu or remote. Full time.
+About us
+We build payment software used by 300 banks. Our team of 40 cares about simple code and happy customers.
+What you will do
+- Design and build services in Go and PostgreSQL
+- Work with product managers to plan new features
+- Mentor junior engineers and review code
+What we are looking for
+- 5+ years of experience in backend development
+- Strong knowledge of SQL, Docker and Kubernetes
+- Bachelor's degree in computer science or similar
+- Good written and spoken English
+What we offer
+Competitive salary, flexible hours, health insurance and two festivals' bonus.
+How to apply
+Send your CV to jobs@example.com by 15 January 2027.
+=== jobad2
+We're hiring! QA Engineer
+Responsibilities
+Write and maintain automated tests in Selenium and Cypress
+Report bugs in Jira and follow them until they are fixed
+Requirements
+2+ years experience in software testing
+Knowledge of CI/CD
+Experience with API testing (Postman)
+Salary: negotiable
+Deadline: 20 December 2026
+Only shortlisted candidates will be contacted.
+=== jobdesc3
+Job title: IT Support Officer
+Department: Information Technology
+Reports to: IT Manager
+Job purpose
+To provide first line support to 200 staff across five offices.
+Key responsibilities
+Install, configure and maintain laptops, printers and phones
+Answer tickets within four hours
+Keep a list of all equipment and licences
+Train new staff on Microsoft 365
+Person specification
+Essential: diploma in IT, two years in a similar role, clear communication
+Desirable: CompTIA A+, Cisco CCNA
+Terms: fixed term contract, 37.5 hours a week
+=== howtocv
+How to write a CV that gets you an interview
+A CV is a short summary of your work experience, education and skills. Most recruiters spend less than ten seconds on each one, so make every line count.
+1. Start with your contact details
+Put your name, phone number, email and LinkedIn at the top.
+2. Write a short profile
+Two or three sentences about who you are and what you are looking for.
+3. List your work experience
+Start with your most recent job. For each one give the job title, the company and the dates, for example "Marketing Manager, Acme, 2019 - 2023". Use action verbs such as managed, led and created.
+4. Add your education and skills
+Include your degree, the university and the year you graduated. List skills such as Excel, SQL or Photoshop.
+5. Check your spelling
+Ask a friend to read it before you send it.
+=== bio
+Dr Mina Tamang is a professor of computer science at Kathmandu University. Born in Dhulikhel in 1975, she studied physics in Pune before moving to Norway for her PhD.
+Her research looks at how small languages can be taught to computers. She has written more than 60 papers and two books, and in 2019 she won the Nepal Academy of Science prize.
+Tamang lives in Banepa with her husband and two dogs. In her free time she climbs.
+=== wiki
+Grace Brewster Hopper was an American computer scientist, mathematician, and United States Navy rear admiral. One of the first programmers of the Harvard Mark I computer, she was a pioneer of computer programming.
+Career
+Hopper began teaching mathematics at Vassar in 1931 and was promoted to associate professor in 1941. In 1949, she became an employee of the Eckert-Mauchly Computer Corporation as a senior mathematician and joined the team developing the UNIVAC I.
+Education
+She graduated from Vassar in 1928 with a bachelor's degree in mathematics and physics and earned her master's degree at Yale University in 1930. In 1934, she earned a Ph.D. in mathematics from Yale.
+Awards
+1969: Hopper was awarded the inaugural Data Processing Management Association Man of the Year award.
+1991: National Medal of Technology.
+=== minutes
+Weekly product meeting, 8 December 2026
+Present: Asha, Rabin, Tom, Lin
+Apologies: Dev
+1. Release 4.2
+Rabin said testing is nearly done. Two bugs left in the payment screen. Action: Tom to fix by Thursday.
+2. Hiring
+We have 14 applications for the designer role. Asha will shortlist five.
+3. Budget
+Cloud costs went up 12% in November. Action: Lin to look at unused servers.
+Next meeting: 15 December, 10:00.
+=== recipe
+Dal bhat for four
+Ingredients
+2 cups red lentils
+1 onion, chopped
+3 cloves garlic
+1 tsp turmeric
+2 cups rice
+Method
+Wash the lentils until the water runs clear. Boil with turmeric for 20 minutes.
+Fry the onion and garlic in ghee until golden, then stir into the lentils.
+Cook the rice and serve hot with pickle.
+Preparation time: 15 minutes. Cooking time: 35 minutes.
+=== bankstatement
+Nabil Bank Limited
+Statement of account
+Account name: Ram Bahadur KC
+Account number: 0110017500123
+Period: 01 Nov 2026 to 30 Nov 2026
+Date Description Debit Credit Balance
+01 Nov Opening balance 45,210.00
+03 Nov ATM withdrawal 5,000.00 40,210.00
+05 Nov Salary Cloud Factory 98,000.00 138,210.00
+12 Nov Rent transfer 25,000.00 113,210.00
+19 Nov eSewa load 3,000.00 110,210.00
+30 Nov Closing balance 110,210.00
+=== contract
+SERVICE AGREEMENT
+This Agreement is made on 1 October 2026 between Orion Software Ltd ("the Client") and Prakash Lama ("the Contractor").
+1. Services. The Contractor shall provide software development services as described in Schedule A.
+2. Term. This Agreement shall begin on 1 October 2026 and continue until 31 March 2027 unless terminated earlier.
+3. Fees. The Client shall pay the Contractor USD 25 per hour, payable within 14 days of receiving an invoice.
+4. Confidentiality. Neither party shall disclose confidential information to any third party.
+5. Governing law. This Agreement shall be governed by the laws of Nepal.
+IN WITNESS WHEREOF the parties have signed this Agreement.
+=== paper
+Small Embeddings Go a Long Way: Matching Jobs on a Phone
+Abstract
+We present a method for matching people with jobs using static word embeddings that fit in one megabyte. On three public datasets our approach reaches 94% of the accuracy of a large model at a thousandth of the cost.
+1 Introduction
+Matching job seekers with vacancies is a long studied problem [1, 4]. Recent work relies on large language models [7], which are costly to run. In this paper we ask how far a small model can go.
+2 Related work
+Zhang et al. (2021) trained a siamese network on 2 million pairs. Our work differs in that nothing leaves the device.
+3 Method
+Let x be the mean of the token vectors.
+References
+[1] A. Smith and B. Jones. Person-job fit. In Proceedings of KDD, 2018.
+[4] C. Li. Skill extraction. arXiv:1909.0001, 2019.
+=== syllabus
+CSC 206 Object Oriented Programming
+Bachelor of Science in Computer Science and Information Technology, third semester
+Full marks: 60+20+20
+Course description
+This course covers the ideas of object oriented programming with C++.
+Course objectives
+To develop skills in classes, inheritance and templates
+Unit 1: Introduction (3 hours)
+Unit 2: Classes and objects (8 hours)
+Unit 3: Operator overloading (7 hours)
+Laboratory work
+Students should write programs in C++ and submit a final project.
+Text books
+Robert Lafore, Object Oriented Programming in C++, 4th edition, 2002.
+=== transcript
+TRIBHUVAN UNIVERSITY
+Institute of Science and Technology
+Academic transcript
+Name: Kabita Bhandari
+Programme: BSc CSIT, 2018 - 2022
+Registration no. 5-2-37-1244-2017
+Semester 1
+Introduction to Information Technology A-
+C Programming A
+Digital Logic B+
+Mathematics I B
+Semester 2
+Discrete Structure A
+Object Oriented Programming A
+Microprocessor B+
+CGPA 3.62
+Issued on 14 August 2022
+=== performance
+Annual performance review 2026
+Employee: Deepa Joshi
+Role: Software Engineer
+Reviewer: Hari Prasad
+Overall rating: 4 out of 5
+What went well
+Deepa led the move to TypeScript and helped two new colleagues settle in. She closed 120 tickets.
+What to work on
+She should speak up earlier when a deadline is at risk.
+Goals for 2027
+Complete the AWS certificate by June. Lead one project from start to finish.
+=== readme
+# fast-table
+A tiny React table with sorting and paging.
+## Install
+npm install fast-table
+## Usage
+import { Table } from "fast-table"
+<Table rows={rows} columns={columns} />
+## Contributing
+Pull requests are welcome. Run npm test before you push.
+## License
+MIT
+=== code
+import React, { useState } from "react"
+export function Counter({ start = 0 }) {
+  const [n, setN] = useState(start)
+  // add one on every click
+  return <button onClick={() => setN(n + 1)}>{n}</button>
+}
+export default Counter
+def main():
+    print("hello")
+    for i in range(10):
+        print(i)
+=== todo
+Buy milk
+Call the plumber
+Finish React course
+Book tickets to Pokhara
+Pay electricity bill
+Send photos to mum
+Python homework
+=== essay
+My aim in life
+Everyone has an aim in life. My aim is to become a software engineer. I first used a computer when I was eight years old, and I was amazed that a machine could follow my orders.
+Software engineers build things that help millions of people. In my country, many villages have no doctors, but almost everyone has a phone. I want to build an app that connects sick people to doctors in the city.
+To reach my aim I study hard, especially maths and English. My teacher says that a dream without a plan is only a wish.
+=== blog
+Why I moved from Java to Go
+Last year our team rewrote a payment service in Go. Here is what we learned.
+Java had served us well for ten years, but start-up times were hurting us on Kubernetes. A new instance took forty seconds to become ready.
+We tried Go on one small service first. The team needed about three weeks to feel at home. Error handling felt clumsy, and we missed generics.
+In the end memory use fell by 70% and deployments became boring, which is the best thing a deployment can be. If you are thinking about the same move, start small and measure everything.
+=== manual
+Quick start guide, HP LaserJet
+1. Remove the tape and open the box.
+2. Plug in the power cable and press the power button.
+3. Load paper into tray 1.
+4. Go to the website and download the software for your printer.
+5. Follow the steps on the screen to connect to Wi-Fi.
+Troubleshooting
+If the light blinks red, open the back door and remove any jammed paper.
+Warning: do not touch the drum.
+=== privacy
+Privacy policy
+Last updated: 3 March 2026
+This policy explains what information we collect when you use our service and how we use it.
+Information we collect
+When you create an account we collect your name, email address and phone number. We also collect data about how you use the app.
+How we use your information
+We use it to provide the service, to fix problems and to send you updates.
+Your rights
+You may ask us to delete your data at any time by writing to privacy@example.com.
+=== team
+Our team
+Asha Gurung, Chief Executive
+Asha started the company in 2016 after ten years at Deloitte. She loves mountains.
+Rabin Shah, Head of Engineering
+Rabin looks after our 25 engineers. He used to build trading systems in Singapore.
+Lin Chen, Product Designer
+Lin turns messy ideas into clear screens. She studied in Taipei and Berlin.
+Tom Baker, Data Scientist
+Tom finds patterns in numbers. Ask him about bees.
+=== ticket
+Your booking is confirmed
+Booking reference: XK72PQ
+Passenger: Sunita Rai
+Kathmandu KTM to Doha DOH
+QR647, 14 January 2027, departs 10:15, arrives 13:40
+Doha DOH to London LHR
+QR005, 14 January 2027, departs 15:55, arrives 20:20
+Baggage: 30 kg
+Total paid: USD 812.40
+=== visa
+Application form for a study permit
+Family name: Thapa
+Given name: Roshan
+Date of birth: 04/05/2001
+Passport number: PA0123456
+Purpose of visit: study
+Name of school: University of Alberta
+Have you ever been refused a visa? Yes / No
+I declare that the information given above is true and complete.
+Signature Date
+=== proposal
+Project proposal: a school bus tracking app
+Background
+Parents in Bhaktapur wait up to forty minutes for school buses because nobody knows where the bus is.
+Goals
+Build a mobile app that shows each bus on a map. Reach 20 schools in the first year.
+Scope of work
+The app will be built with Flutter, with a Node.js back end and a PostgreSQL database.
+Timeline
+January 2027 - March 2027: design and prototype
+April 2027 - August 2027: development
+September 2027: launch in three schools
+Budget
+Design NPR 300,000. Development NPR 1,400,000. Hosting NPR 80,000.
+=== cert
+CERTIFICATE OF COMPLETION
+This certifies that
+Nabin Adhikari
+has successfully completed the online course
+Machine Learning Specialization
+offered by Stanford Online and DeepLearning.AI
+Date: 9 September 2025
+Verify at coursera.org/verify/ABC123
+=== skillsdoc
+Skill matrix for the platform team
+Name Python Go Kubernetes Terraform SQL
+Asha 3 2 3 3 2
+Dev 2 3 3 2 1
+Mina 3 1 2 1 3
+Raj 1 2 2 3 2
+1 = learning, 2 = works alone, 3 = teaches others
+Gaps: we need one more person at level 3 in SQL by March 2027.
+=== timetable
+Class timetable, grade 10
+Sunday Monday Tuesday Wednesday Thursday
+10:00 Maths Science English Nepali Computer
+11:00 Science Maths Nepali English Social
+12:00 Lunch
+13:00 English Computer Maths Science Nepali
+Exams start on 12 March 2027.
+=== story
+The old man at the tea shop always sat by the window. He never ordered anything but black tea, and he never spoke until it had gone cold.
+"You're late," he said one morning, without looking up.
+I was not late. I had never promised to come. But I sat down anyway, and the rain began, and he told me about the bridge.
+It had been built in a single winter by forty men who did not know one another's names.
+=== interview
+Interview questions for a React developer
+1. What is the difference between state and props?
+2. How does the virtual DOM work?
+3. When would you use useMemo?
+4. Tell me about a project you are proud of.
+5. How do you test your components?
+6. What would you do if the design changes on the last day?
+Score each answer from 1 to 5. The candidate should have at least three years of experience with JavaScript, CSS and Git.
+=== linkedinpost
+I'm happy to share that I'm starting a new position as Senior Product Designer at Khalti!
+Ten years ago I drew my first logo on a borrowed laptop. Since then I've worked with some of the kindest people in the business. Thank you to everyone who believed in me.
+If you're a young designer in Nepal and want feedback on your portfolio, my inbox is open.
+#design #newjob #grateful
+=== news
+Nepal's software exports pass one billion dollars
+KATHMANDU, 14 Nov: Nepal sold software and IT services worth more than one billion dollars abroad in the last financial year, the central bank said on Friday.
+The growth was led by firms that write code and test software for clients in the United States and Australia. About 80,000 people now work in the industry, up from 60,000 in 2023.
+"We cannot hire engineers fast enough," said the head of one company, who plans to add 300 developers next year.
+=== faq
+Frequently asked questions
+How do I reset my password?
+Click "Forgot password" on the sign-in page and follow the link we send you.
+Can I change my plan later?
+Yes. Go to Settings, then Billing.
+Do you offer refunds?
+We refund any payment made in the last 14 days. Write to support@example.com.
+=== paystub
+Payslip November 2026
+Employee: Sarita Magar Employee ID: 1182
+Designation: Software Engineer Department: Engineering
+Joining date: 01/02/2022
+Basic salary 60,000
+Dearness allowance 15,000
+Provident fund 6,000
+Income tax 7,450
+Net pay 61,550
+=== jobemail
+Subject: Interview on Thursday
+Hi Kiran,
+Thanks for applying for the DevOps Engineer role. We liked your experience with AWS and Terraform and would love to meet you.
+Could you come to our office on Thursday 17 December at 2 pm? It will take about an hour. You'll talk to two engineers and our CTO.
+Please bring your laptop. Let me know if the time doesn't work.
+Best,
+Nisha
+Talent Acquisition, CloudFactory
+=== rent
+RENTAL AGREEMENT
+Landlord: Gopal Shrestha. Tenant: Maya Rai.
+The landlord agrees to rent the flat at Jhamsikhel, Lalitpur to the tenant from 1 January 2027 to 31 December 2027.
+Rent: NPR 28,000 a month, paid before the 5th. Deposit: NPR 56,000.
+The tenant shall keep the flat clean and shall not sublet it.
+Signed by both parties on 20 December 2026.
+=== ad_modern
+Data Engineer @ Foodmandu
+Hey! We're a small data team that moves 2 million orders a month from kitchens to dashboards.
+Your day to day
+Build pipelines in Python and Airflow
+Keep our BigQuery warehouse tidy
+Talk to the people who use your data
+You bring
+3 years with SQL and Python
+Curiosity and patience
+Nice to have: dbt, Kafka
+Perks: free lunch, 24 days off, remote Fridays
+Interested? Drop us a line at people@example.com
+=== ad_formal
+VACANCY ANNOUNCEMENT
+Nepal Telecom invites applications from qualified Nepali citizens for the following position.
+Position: System Administrator (Level 7) Number: 3
+Minimum qualification: Bachelor's degree in computer engineering with at least 3 years of experience.
+Duties: maintain servers, back up data, monitor networks, prepare reports.
+Interested candidates must submit an application with a CV and copies of certificates within 21 days of this notice.
+Selection: written test and interview.
+=== annual
+Annual report 2025
+Letter from the chair
+2025 was a year of growth. We opened four offices and welcomed 210 new colleagues. Revenue rose 18% to USD 42 million.
+Highlights
+Launched our payments app in March 2025
+Signed 40 new banks
+Reduced energy use by 12%
+Board of directors
+Anita Joshi, Chair, since 2019
+Peter Lang, Finance, since 2021
+=== casestudy
+Case study: how Daraz cut returns by a third
+The problem
+Shoppers sent back one in five pairs of shoes because the size was wrong.
+What we did
+Designed a size quiz with five questions
+Built a model that learns from past returns
+Tested it with 10,000 shoppers between June 2025 and August 2025
+The result
+Returns fell from 21% to 14% and sales went up 6%.
+=== thesis
+A STUDY ON MOBILE BANKING IN RURAL NEPAL
+A thesis submitted to the Faculty of Management, Tribhuvan University, in partial fulfilment of the requirements for the degree of Master of Business Studies
+By Sarmila Oli
+April 2024
+Acknowledgements
+I would like to thank my supervisor Prof. Dr. Hem Raj Bhatta.
+Table of contents
+Chapter 1 Introduction 1
+Chapter 2 Literature review 12
+Chapter 3 Research methodology 30
+Chapter 4 Results and discussion 41
+=== lesson
+Lesson plan: fractions
+Grade 5, 45 minutes
+Objective: pupils can add two fractions with the same bottom number
+Materials: paper plates, scissors, coloured pencils
+Warm up (5 minutes): ask who has shared a pizza
+Main activity (25 minutes): cut plates into quarters and eighths
+Homework: page 42, questions 1 to 8
+=== wedding
+Together with their families
+Anusha and Bibek
+invite you to celebrate their wedding
+Friday, 5 February 2027 at 11 am
+Hotel Annapurna, Durbar Marg, Kathmandu
+Reception to follow
+RSVP: 9841000000
+=== medical
+Medical report
+Patient: Hari Lama, 47 years, male
+Date: 2 December 2026
+Complaint: chest pain for two days
+Findings: ECG normal, blood pressure 140/90
+Diagnosis: muscle strain
+Advice: rest, paracetamol 500 mg twice a day for five days
+Dr S. Karki, NMC 8821
+=== portfolio_client
+Branding project for Himalayan Java
+Client: Himalayan Java Coffee
+Role: identity, packaging, menu design
+Year: 2024
+We wanted a mark that works on a cup and on a truck. The mountain became a coffee bean.
+Tools: Illustrator, Photoshop
+Deliverables: logo, 12 package designs, brand book of 60 pages
+=== hrpolicy
+Leave policy
+Purpose
+This policy explains the leave that employees of the company can take.
+Who it covers
+All permanent employees who have finished their probation.
+Types of leave
+Annual leave: 18 days a year
+Sick leave: 12 days a year
+Maternity leave: 98 days
+How to apply
+Send a request in the HR system two weeks before. Your manager will reply in three days.
+=== conference
+DevFest Kathmandu 2026, speakers
+Rohit Sharma, Staff Engineer, Google. Rohit works on Chrome and has spoken at forty events. Before Google he was at Mozilla from 2012 to 2017.
+Sneha Pradhan, Data Scientist, Fusemachines. Sneha teaches machines to read Devanagari.
+Alex Kim, Developer Advocate, GitHub. Alex has written two books on Git.
+Tickets: NPR 1,500. Doors open at 9 am.
+=== chat
+Rabin: did you push the fix?
+Asha: yes, 10 minutes ago
+Rabin: tests are red
+Asha: ugh, it's the date thing again
+Rabin: want me to look?
+Asha: please, I have a meeting at 3
+Rabin: ok done, merged
+=== songs
+Under the prayer flags the morning is slow
+The river remembers the names of the snow
+Carry me over the hills to my home
+Where the bells on the ponies sing all that we know
+Oh the wind, oh the wind, let it blow
+=== csv
+id,name,department,salary,start_date
+1,Asha Gurung,Engineering,120000,2021-03-01
+2,Rabin Shah,Design,95000,2022-07-15
+3,Lin Chen,Marketing,88000,2020-01-10
+4,Tom Baker,Engineering,130000,2018-11-05
+5,Mina Rai,Support,60000,2023-02-20
+=== hiringtips
+Ten interview questions every software tester should prepare for
+Interviews for testing jobs have changed. Recruiters now ask less about definitions and more about how you think.
+Tell me about a bug you're proud of finding.
+Pick one with a story. Explain what you did, who you told and what happened next.
+How do you decide what not to test?
+Nobody has time to test everything. Talk about risk.
+=== exam
+Final examination 2026
+Subject: Database Management Systems
+Full marks: 60 Pass marks: 24 Time: 3 hours
+Attempt any two questions from section A.
+1. What is normalization? Explain 1NF, 2NF and 3NF with examples. (10)
+2. Write SQL statements for the following. (10)
+3. What is a transaction? List its properties. (5)
+=== travel
+Everest Base Camp trek, 14 days
+Day 1: Arrive in Kathmandu
+Day 2: Fly to Lukla and walk to Phakding
+Day 3: Walk to Namche Bazaar (3,440 m)
+Day 9: Gorak Shep and base camp (5,364 m)
+What's included: guide, permits, tea houses, three meals a day
+Price: USD 1,450 per person
+=== ideas
+Notes for the app
+- login with phone number
+- dark mode
+- maybe a streak like duolingo??
+- ask Sameer about push notifications
+- figure out pricing, 299 a month?
+- demo on friday
+=== joboffers_list
+Open positions, December 2026
+Frontend Developer, Kathmandu, 2+ years
+Backend Developer (Java), remote, 4+ years
+Product Designer, Lalitpur, 3+ years
+QA Engineer, Kathmandu, 1+ year
+Data Analyst, Pokhara, fresh graduates welcome
+Apply on our careers page.

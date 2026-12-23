@@ -1,0 +1,56 @@
+# How it works
+
+The page is one long scroll over one 3D stage. Each scene has two halves: something the crowd does (`src/world/`) and a panel with the words and controls (`src/ui/`). Scrolling picks the scene, and the crowd walks there.
+
+## Where things are
+
+| Path                   | What it does                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `src/data/report.ts`   | Every number from the report, with page numbers, and what it means in plain words                |
+| `src/data/places.json` | Countries, regions and industries                                                                |
+| `src/data/roadmaps.ts` | The roadmap.sh page for each job, and why it's the closest one for jobs without their own        |
+| `src/state.ts`         | What the visitor has chosen, and where they are on the page                                      |
+| `src/world/stage.ts`   | Camera, light, touch, and drawing less on slow machines                                          |
+| `src/world/crowd.ts`   | How the people move                                                                              |
+| `src/world/people.ts`  | What the people look like                                                                        |
+| `src/world/scenes.ts`  | What the crowd does in each scene. `move.ts` has the CV scene and `globe.ts` the globe           |
+| `src/world/all.ts`     | The order of the scenes                                                                          |
+| `src/ui/panels.tsx`    | The words and controls for each scene. `move.tsx` has the ones for the CV                        |
+| `src/ui/kit.tsx`       | Shared pieces: speech bubbles, headlines, and pins that follow a point in 3D                     |
+| `src/cv/`              | Reading a CV, see below                                                                          |
+| `scripts/`             | Building the CV reader, the licence list and the map data                                        |
+| `tests/`               | Checks for the CV reader and the data, with made-up CVs and other documents in `tests/fixtures/` |
+
+## Reading a CV
+
+Everything runs in the visitor's browser, in a worker beside the page so the crowd keeps moving.
+
+1. **Get the text.** `files.ts` and `pdf.ts` read PDF, Word, OpenDocument, RTF and plain text.
+2. **Is it a CV?** `kind.ts` answers "cv", "maybe" (the visitor is asked) or "no", and says what the file looks like instead. Its weights were fitted on 1,800 real CVs and 2,900 other documents from public collections, none of which are in this repository. On 5,500 more that it had not seen, none of the 3,422 other documents got through and 2,092 of the 2,099 CVs did.
+3. **What can this person do?** `read.ts` finds job titles, dates, and the lines that prove each ability. `brain.ts` catches abilities said in other words, using word meanings from the open model potion-base-8M cut down to 1.4 MB (`public/cv/meanings.json`).
+4. **Where could they go?** `match.ts` compares the person with every job, turns what's missing into months of learning, and picks up to three moves: the closest match, one that's growing fast, and the boldest jump.
+
+`know.ts` is the hand-written heart of it: 70 abilities, what each of the 28 jobs is made of, how long an ability takes to learn, a first thing to do for each, and the words that prove it. **To change the advice, change that file.** Then run `npm run people` to see what each made-up person would be told.
+
+Only what was found is remembered, not the CV's words, and only in the browser's local storage. The headers in `vercel.json` let the page talk to nothing but its own address, so a browser would block a CV from being sent anywhere.
+
+It works best with CVs in English. Scans, photos, locked PDFs and old `.doc` files can't be read, and the page says so.
+
+## Slow machines
+
+`stage.ts` has four levels of detail (`LEVELS`). The page starts on one that suits the machine and steps down when frames take too long. As a last resort it only draws while something is happening, and without 3D at all the words still work. The whole crowd is 110,000 to 160,000 triangles a frame, shadows included, so keep new shapes simple.
+
+Visitors who ask their system for less motion get a crowd that is simply there, instead of one that walks.
+
+## Screen shapes
+
+There are two layouts. Wide windows, and phones held sideways from 560 px across, get the words beside the crowd. Everything else gets them above it. The rule is written twice, in `src/state.ts` and `src/index.css`, and both must match. The `short:` classes are for screens with hardly any height.
+
+## The build
+
+`npm run build` writes everything to `dist/`:
+
+- `index.html` is the whole page in one file, and works on its own.
+- `cv/` only loads when someone wants to use a CV, so it must sit next to the page.
+- `licences.txt` lists the open source work inside. `THIRD-PARTY.txt` is a copy of it.
+- `thumb.jpg` is the picture in link previews. Previews need the site's full address, which Vercel fills in by itself. Elsewhere, set `SITE_URL`.

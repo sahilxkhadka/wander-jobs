@@ -1,0 +1,33 @@
+// Where to learn each job, step by step, on roadmap.sh. Its pages were read on 2026-12-23.
+// Jobs without a roadmap of their own there get the closest one, with the reason it's close.
+export const ROADMAPS: Record<string, [page: string, name: string, why?: string]> = {
+  ai: ["ai-engineer", "AI Engineer"],
+  dw: ["data-engineer", "Data Engineer", "it covers data warehouses like Snowflake and BigQuery"],
+  math: ["ai-data-scientist", "AI and Data Scientist", "it starts with maths and statistics"],
+  big: ["data-engineer", "Data Engineer", "it covers big data tools like Spark and Hadoop"],
+  da: ["ai-data-scientist", "AI and Data Scientist"],
+  de: ["data-engineer", "Data Engineer"],
+  bi: ["bi-analyst", "BI Analyst"],
+  sec: ["cyber-security", "Cyber Security", "it goes all the way up to the certificates security managers take"],
+  auto: ["ai-agents", "AI Agents", "it’s about software that gets work done in other systems"],
+  iot: ["c", "C", "many small devices are programmed in it"],
+  info: ["cyber-security", "Cyber Security"],
+  rob: ["cpp", "C++", "a lot of robot software is written in it"],
+  net: ["network-engineer", "Network Engineer", "it covers the network half of the job"],
+  ops: ["devops", "DevOps"],
+  sys: ["devops", "DevOps", "it covers Linux, networks and watching live systems"],
+  ict: ["cyber-security", "Cyber Security", "its first part is hardware, office software and networks"],
+  dba: ["postgresql-dba", "PostgreSQL DBA"],
+  fs: ["full-stack", "Full Stack"],
+  dt: ["engineering-manager", "Engineering Manager", "it covers strategy and changing how teams work"],
+  fin: ["backend", "Backend", "it covers databases, APIs and security, though not payments"],
+  bc: ["blockchain", "Blockchain"],
+  pm: ["engineering-manager", "Engineering Manager", "it covers planning, risks and working with the business side"],
+  prod: ["product-manager", "Product Manager"],
+  swe: ["backend", "Backend", "it covers code, databases, APIs and testing"],
+  ux: ["ux-design", "UX Design"],
+  gd: ["product-design", "Product Design", "it covers layout, colour and type"],
+  qa: ["qa", "QA"],
+  web: ["frontend", "Frontend"],
+}
+export const roadmapAt = (id: string) => `https://roadmap.sh/${ROADMAPS[id][0]}`

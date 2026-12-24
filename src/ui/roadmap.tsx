@@ -5,7 +5,18 @@ import { Src } from "./kit"
 
 // The way out to roadmap.sh. It has to stay a plain link, because the page can't open windows by itself.
 // With `brief` a phone shows a short label, so the button fits beside another one.
-export function Roadmap({ id, className, brief }: { id: string; className?: string; brief?: boolean }) {
+// With `tiny` it only says "Roadmap" everywhere, for lists where the job is right beside it.
+export function Roadmap({
+  id,
+  className,
+  brief,
+  tiny,
+}: {
+  id: string
+  className?: string
+  brief?: boolean
+  tiny?: boolean
+}) {
   const [, name, why] = ROADMAPS[id]
   return (
     <a
@@ -23,7 +34,8 @@ export function Roadmap({ id, className, brief }: { id: string; className?: stri
           {why ? "Closest roadmap" : "Roadmap"}
         </span>
       )}
-      <span className={cn(brief && "max-sm:sr-only")}>{name} roadmap</span>
+      {tiny && <span aria-hidden>Roadmap</span>}
+      <span className={cn(brief && "max-sm:sr-only", tiny && "sr-only")}>{name} roadmap</span>
       <ArrowUpRight
         aria-hidden
         className="size-[1.15em] stroke-[2.75] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"

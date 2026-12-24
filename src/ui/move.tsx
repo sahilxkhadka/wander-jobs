@@ -66,7 +66,7 @@ export const choose = () => {
   warm()
   input?.click()
 }
-// From the first two scenes: the CV only finds your sign, and the story goes on from there.
+// From the first two scenes: the CV finds your sign first, and from there it is one tap to your next job.
 export const findMe = () => {
   choose()
   quick = true
@@ -138,7 +138,18 @@ function settle(me: Me, find = false) {
   fx.yes()
   if (at && !calm) confetti.burst(at[0], 5, at[1], 90)
 }
+// Without a CV the page starts from the job you picked, so there is always something to see. Whoever starts over gets the
+// question instead, until they pick another job.
+let over = ""
+const guess = () => {
+  const { cv, busy, fail, odd, was, picked, job, stuck } = get()
+  if (!picked || busy || fail || odd || was || over === job) return
+  if (cv && (!cv.guess || cv.id === job)) return
+  const me = fromGuess(job, stuck)
+  put({ cv: me, to: "", stone: "", goal: movesOf(me).picks.near.id, done: [], end: false })
+}
 const forget = () => {
+  over = get().job
   const { cv, stuck } = get()
   put({
     cv: null,
@@ -256,7 +267,7 @@ const quiet = "font-semibold underline decoration-2 underline-offset-4 hover:tex
 const P = new THREE.Vector3()
 
 export function Move() {
-  const { act, cv, busy, fail, odd, was, to, stone, leg, flat } = useStore()
+  const { act, cv, busy, fail, odd, was, to, stone, leg, flat, picked } = useStore()
   const mob = useMob()
   const slim = useLow() || mob
   const [write, setWrite] = useState(false)
@@ -301,6 +312,7 @@ export function Move() {
   )
   useEffect(() => {
     if (act === "move") {
+      guess()
       standIn(stage())
       if (!get().cv) warm()
     } else {
@@ -311,7 +323,7 @@ export function Move() {
   }, [act])
   useEffect(() => {
     ScrollTrigger.refresh()
-  }, [!cv])
+  }, [!cv && !picked])
   // What the open stone says: the proof from your CV, or the first thing to do.
   const said = () => {
     const a = ability[stone]
@@ -326,7 +338,7 @@ export function Move() {
         : `Your CV mentions ${h.hit}.`
   }
   return (
-    <Panel id="move" label="Your next move" height={cv ? (mob ? 330 : 250) : 160}>
+    <Panel id="move" label="Your next move" height={cv || picked ? (mob ? 240 : 210) : 160}>
       {(on) => (
         <>
           <div className={cn("copy", !to && "sm:max-w-[33vw] short:max-w-[41vw]")}>
@@ -372,7 +384,7 @@ export function Move() {
                     </RippleButton>
                     <Roadmap id={to} brief className="border-2 border-white hover:bg-white hover:text-ink" />
                     <button onClick={back} className={quiet}>
-                      Back to everyone
+                      Back to the list
                     </button>
                   </div>
                   <RoadmapNote
@@ -384,35 +396,64 @@ export function Move() {
               </>
             ) : m ? (
               <>
-                <Title on={on} key="who">{`You could be ${an(jobOf(m.picks.near.id).one)}`}</Title>
+                <Title on={on} key="who">
+                  {found.length > 1 ? `${found.length} jobs you could do next` : "A job you could do next"}
+                </Title>
                 {/* On a phone the words make room once you start walking. */}
-                <Rise
-                  on={on}
-                  className={cn("mt-2 space-y-2 sm:mt-5 sm:space-y-4 sm:text-[1.25rem]", leg >= 0 && "max-sm:hidden")}
-                >
-                  <p className="max-w-[40ch]">
-                    It’s your closest match: {span(m.picks.near.months)} of learning on the side.{" "}
-                    {flat
-                      ? "Pick any job to see the way there."
-                      : !mob &&
-                        `${slim ? "" : "Anyone sitting down is in a job that’s shrinking. "}Tap a person to see the way there.`}
-                  </p>
-                  <p className="max-w-[44ch] text-[.9375rem] short:hidden [@media(max-width:699px)_and_(max-height:700px)]:hidden leading-snug text-(--soft) sm:text-[1rem]">
+                <Rise on={on} className={cn("mt-2 sm:mt-4 sm:text-[1.125rem]", leg >= 0 && "max-sm:hidden")}>
+                  <p className="max-w-[44ch] leading-snug [@media(max-width:699px)_and_(max-height:700px)]:hidden short:hidden">
                     {cv!.guess
-                      ? "This is a guess from your job and your stickers. Your CV would make it sharper."
+                      ? `A guess from being ${an(jobOf(cv!.id).one)}. Your CV makes it sharper.`
                       : `From your CV: ${[cv!.title, years(cv!.years)].filter(Boolean).join(", ") || "no job title I know"}. ${mob ? "S" : "You’re s"}trongest in ${list(strong(cv!).slice(0, mob ? 2 : 3))}.`}
                     {!cv!.english && " I read English best, so this may be off."}
                   </p>
-                  <div>
-                    <Roadmap id={m.picks.near.id} className="bg-white text-ink hover:bg-you" />
-                    <RoadmapNote id={m.picks.near.id} className="mt-2 max-w-[44ch]" />
-                  </div>
-                  <p className="flex flex-wrap gap-x-5 gap-y-1.5 text-[.9375rem] sm:text-[1rem]">
-                    <button className={quiet} onClick={choose}>
-                      {cv!.guess ? "Use my CV" : "Use another CV"}
-                    </button>
-                    <button className={quiet} onClick={forget}>
-                      {cv!.guess ? "Start over" : "Forget my CV"}
+                  <ul className="mt-2 max-w-[30rem] divide-y-2 divide-white/25 sm:mt-4 short:mt-1 short:max-w-[19.5rem]">
+                    {found.map(([k, t]) => {
+                      const { id, months } = m.picks[k]!
+                      return (
+                        <li key={k} className="flex items-center justify-between gap-3">
+                          <button
+                            onClick={() => visit(id)}
+                            className="group min-w-0 flex-1 py-1.5 text-left leading-tight sm:py-2.5 short:py-1"
+                          >
+                            <span className="block text-[.875rem] text-(--soft) sm:text-[1rem]">
+                              {k === "near" ? "Closest" : t}, {slim ? span(months).replace("about ", "") : span(months)}
+                            </span>
+                            <b className="text-[1.0625rem] font-extrabold underline decoration-2 underline-offset-4 group-hover:text-you sm:text-[1.375rem] short:text-[1.0625rem]">
+                              {jobOf(id).one.replace(/^./, (c) => c.toUpperCase())}
+                            </b>
+                          </button>
+                          <Roadmap
+                            id={id}
+                            tiny
+                            className="h-10 border-2 border-white px-3.5 text-[.9375rem] hover:bg-white hover:text-ink sm:h-11 sm:px-5 short:h-9 short:px-3.5"
+                          />
+                        </li>
+                      )
+                    })}
+                  </ul>
+                  <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[.9375rem] sm:mt-4 sm:text-[1rem] short:mt-1.5">
+                    {cv!.guess ? (
+                      <Button
+                        onClick={choose}
+                        className="h-11 rounded-full bg-white px-5 text-[1rem] font-bold text-ink hover:bg-you short:h-9"
+                      >
+                        Use my CV instead
+                      </Button>
+                    ) : (
+                      <button className={quiet} onClick={choose}>
+                        Use another CV
+                      </button>
+                    )}
+                    <button
+                      className={quiet}
+                      onClick={() => {
+                        if (!cv!.guess) return forget()
+                        warm()
+                        setWrite(true)
+                      }}
+                    >
+                      {cv!.guess ? "Paste it" : "Forget my CV"}
                     </button>
                   </p>
                 </Rise>
@@ -499,7 +540,7 @@ export function Move() {
                     className={cn(quiet, "mt-3 block text-left text-[.9375rem] sm:mt-5 sm:text-[1rem] short:mt-3")}
                     onClick={() => (was ? undo() : settle(fromGuess(get().job, get().stuck)))}
                   >
-                    {was ? "Back to the jobs from before" : "No CV here? Go by my job and stickers"}
+                    {was ? "Back to the jobs from before" : "No CV here? Go by my job"}
                   </button>
                   <Src className="mt-2.5 max-w-[42ch] sm:mt-4 short:hidden">
                     It’s read in your browser and never sent anywhere. It’s free, with no AI account behind it.

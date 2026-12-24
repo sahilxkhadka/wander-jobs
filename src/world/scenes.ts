@@ -114,7 +114,7 @@ const { boards, faces } = signSet()
 const bs = range(28).map(() => ({ y: 0, k: 0 }))
 const signG = new THREE.Group()
 signG.add(boards, faces)
-export const chosen = { id: "" }
+export const chosen = { id: "", cv: false } // cv: your CV picked it, so the others step aside
 // The sign counts as part of the person, so tapping either one works.
 const caster = new THREE.Raycaster()
 const signUnder = (ray: THREE.Ray | null, a: Agent | null, s: Stage) => {
@@ -148,6 +148,7 @@ const SIGNS: Scene = {
   push: 0,
   enter: () => {
     chosen.id = ""
+    chosen.cv = false
   },
   shot: (s) => {
     const h = hits().length
@@ -193,7 +194,7 @@ const SIGNS: Scene = {
     }
     if (any && j < 0) {
       a.tz -= 3
-      if (s.mob) a.tsize = 0
+      if (s.mob || chosen.cv) a.tsize = 0
     }
     a.pose = chosen.id ? (chosen.id === JOBS[a.i].id ? "cheer" : "idle") : any && j < 0 ? "sit" : "hold"
   },

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import * as THREE from "three"
-import { ArrowRight, Minus, Plus, Search } from "lucide-react"
+import { Minus, Plus, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Command, CommandEmpty, CommandItem, CommandList } from "@/components/ui/command"
 import { Slider } from "@/components/ui/slider"
@@ -66,6 +66,8 @@ const P3 = new THREE.Vector3()
 
 /* 1 */
 export function Start() {
+  // Someone who comes back with a CV already read goes straight to what it said.
+  const back = useStore((s) => !!s.cv && !s.cv.guess)
   return (
     <Panel id="start" label="Start" height={125}>
       {(on) => (
@@ -80,23 +82,26 @@ export function Start() {
             </Title>
             <Rise on={on} className="mt-[2.2svh] max-w-[62ch] items-center gap-x-8 gap-y-4 sm:mt-[2.6svh] sm:flex">
               <p className="mb-4 max-w-[44ch] short:hidden sm:mb-0 sm:text-[1.1875rem]">
-                Over 1,500 employers told the World Economic Forum what happens to jobs next. Their report is 345 pages.
-                This is the part about you.
+                See what 1,500 employers expect for your job, what AI already does in it, and which job could be next
+                for you.
               </p>
               <InteractiveHoverButton
-                onClick={() => goTo("job")}
+                onClick={() => goTo(back ? "move" : "job")}
                 className={cn(
                   pill,
-                  "shrink-0 border-0 bg-ink text-white [&_.bg-primary]:bg-you [&_.text-primary-foreground]:text-ink [&>div:first-child>div]:bg-you",
+                  "shrink-0 border-0 bg-ink align-middle text-white [&_.bg-primary]:bg-you [&_.text-primary-foreground]:text-ink [&>div:first-child>div]:bg-you",
                 )}
               >
-                Find my job
+                {back ? "See my next job" : "Find my job"}
               </InteractiveHoverButton>
               <button
-                onClick={findMe}
-                className="ml-5 shrink-0 font-semibold underline decoration-2 underline-offset-4 hover:text-white sm:ml-0 sm:text-[1.125rem]"
+                onClick={back ? () => goTo("job") : findMe}
+                className={cn(
+                  pill,
+                  "ml-2.5 shrink-0 border-2 border-ink align-middle max-sm:px-5 hover:bg-ink hover:text-white sm:-ml-4",
+                )}
               >
-                or use my CV
+                {back ? "Start over" : "Use my CV"}
               </button>
             </Rise>
           </div>
@@ -124,7 +129,8 @@ function You() {
 export function FindJob() {
   const query = useStore((s) => s.query)
   const busy = useStore((s) => s.busy)
-  const mine = useStore((s) => (s.cv?.id && !s.cv.guess ? jobOf(s.cv.id).one : ""))
+  const act = useStore((s) => s.act)
+  const [mine, setMine] = useState("") // the job your CV says you have
   const hits = useMemo(() => find(query), [query])
   const empty = query.trim() !== "" && !hits.length
   const pick = (id: string, cv = false) => {
@@ -140,19 +146,19 @@ export function FindJob() {
       s.crowd.hop(a, 6)
       confetti.burst(a.x, 2.4, a.z + 0.3, 90)
     }
-    say(
-      i,
-      cv
-        ? `Found you! Let’s see what 2032 does to ${jobOf(id).many}, and then who you could be next.`
-        : `Hi! I’m ${an(jobOf(id).one)} too.`,
-      cv ? 4300 : 1700,
-    )
+    say(i, cv ? "Found you!" : `Hi! I’m ${an(jobOf(id).one)} too.`, cv ? 2600 : 1700)
+    // With a CV there are two good ways on, so the page asks.
+    if (cv) {
+      setMine(id)
+      chosen.cv = true
+      return void setTimeout(() => (chosen.id = ""), 1400)
+    }
     setTimeout(
       () => {
         put({ query: "" })
         if (get().act === "job") goTo("years")
       },
-      cv ? 4500 : calm ? 300 : 1900,
+      calm ? 300 : 1900,
     )
   }
   useEffect(() => {
@@ -163,58 +169,103 @@ export function FindJob() {
       setTimeout(() => pick(id, true), calm ? 0 : 1300)
     })
   }, [])
+  useEffect(() => {
+    if (act === "job" || !mine) return
+    setMine("")
+    put({ query: "" })
+  }, [act])
   return (
     <Panel id="job" label="Find your job" height={150}>
       {(on) => (
         <>
           <div className="copy">
-            <Title on={on}>Find your sign</Title>
-            <Rise on={on} className="mt-3 max-w-[28.75rem]">
-              <p className="sm:text-[1.1875rem]">Tap the person holding your job, or type it.</p>
-              <Command shouldFilter={false} className="mt-3 h-auto overflow-visible rounded-full bg-transparent">
-                <label className="flex h-14 items-center gap-3 rounded-full bg-white px-5 text-ink">
-                  <Search className="size-5 shrink-0" aria-hidden />
-                  <span className="sr">What do you do?</span>
-                  <input
-                    id="job-search"
-                    value={query}
-                    onChange={(e) => put({ query: e.target.value })}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && hits[0]) {
-                        e.currentTarget.blur()
-                        pick(hits[0].id)
-                      }
+            {mine ? (
+              <>
+                <Title on={on} key="mine">{`You’re ${an(jobOf(mine).one)}`}</Title>
+                <Rise on={on} className="mt-3 max-w-[34rem] sm:text-[1.1875rem]">
+                  <p>That’s what your CV says, and I’ve found jobs you could move to.</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2.5 sm:mt-5">
+                    <Button
+                      onClick={() => {
+                        fx.yes()
+                        goTo("move")
+                      }}
+                      className={cn(pill, "bg-ink text-white hover:bg-you hover:text-ink max-sm:px-5")}
+                    >
+                      See my next job
+                    </Button>
+                    <Button
+                      onClick={() => goTo("years")}
+                      className={cn(
+                        pill,
+                        "border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white max-sm:px-5",
+                      )}
+                    >
+                      See 2032 first
+                    </Button>
+                  </div>
+                  <button
+                    onClick={() => {
+                      fx.click()
+                      setMine("")
+                      chosen.cv = false
+                      put({ query: "" })
                     }}
-                    placeholder="frontend, data, support…"
-                    autoComplete="off"
-                    enterKeyHint="go"
-                    className="w-full bg-transparent text-[1.125rem] font-semibold outline-none placeholder:font-medium placeholder:text-ink/55"
-                  />
-                </label>
-              </Command>
-              <p
-                aria-live="polite"
-                className="mt-2 -ml-2 min-h-6 w-fit rounded-full bg-[#ffa9cd] px-2 text-[.9375rem] font-semibold"
-              >
-                {mine && query === mine ? (
-                  `Your CV says you’re ${an(mine)}.`
-                ) : empty ? (
-                  "No sign for that one. Try data, web, security, design or support."
-                ) : query.trim() ? (
-                  hits.length === 1 ? (
-                    "Found one. Tap the sign."
-                  ) : (
-                    `${Math.min(hits.length, 6)} of them fit. Tap a sign.`
-                  )
-                ) : busy === "read" ? (
-                  "Reading your CV. It stays on your device."
-                ) : (
-                  <button onClick={findMe} className="underline decoration-2 underline-offset-4 hover:text-white">
-                    Or let your CV find it
+                    className="mt-3 block font-semibold underline decoration-2 underline-offset-4 hover:text-white"
+                  >
+                    That’s not my job
                   </button>
-                )}
-              </p>
-            </Rise>
+                </Rise>
+              </>
+            ) : (
+              <>
+                <Title on={on}>Find your sign</Title>
+                <Rise on={on} className="mt-3 max-w-[28.75rem]">
+                  <p className="sm:text-[1.1875rem]">Tap the person holding your job, or type it.</p>
+                  <Command shouldFilter={false} className="mt-3 h-auto overflow-visible rounded-full bg-transparent">
+                    <label className="flex h-14 items-center gap-3 rounded-full bg-white px-5 text-ink">
+                      <Search className="size-5 shrink-0" aria-hidden />
+                      <span className="sr">What do you do?</span>
+                      <input
+                        id="job-search"
+                        value={query}
+                        onChange={(e) => put({ query: e.target.value })}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" && hits[0]) {
+                            e.currentTarget.blur()
+                            pick(hits[0].id)
+                          }
+                        }}
+                        placeholder="frontend, data, support…"
+                        autoComplete="off"
+                        enterKeyHint="go"
+                        className="w-full bg-transparent text-[1.125rem] font-semibold outline-none placeholder:font-medium placeholder:text-ink/55"
+                      />
+                    </label>
+                  </Command>
+                  <p
+                    aria-live="polite"
+                    className="mt-2 -ml-2 min-h-6 w-fit rounded-full bg-[#ffa9cd] px-2 text-[.9375rem] font-semibold"
+                  >
+                    {empty ? (
+                      "No sign for that one. Try data, web, security, design or support."
+                    ) : query.trim() ? (
+                      hits.length === 1 ? (
+                        "Found one. Tap the sign."
+                      ) : (
+                        `${Math.min(hits.length, 6)} of them fit. Tap a sign.`
+                      )
+                    ) : busy === "read" ? (
+                      "Reading your CV. It stays on your device."
+                    ) : (
+                      <button onClick={findMe} className="underline decoration-2 underline-offset-4 hover:text-white">
+                        Or let your CV find it
+                      </button>
+                    )}
+                  </p>
+                </Rise>
+              </>
+            )}
           </div>
           <div className="sr">
             {JOBS.map((j) => (
@@ -372,12 +423,6 @@ export function Years() {
             </div>
             {end && (
               <Rise on className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-4">
-                <Button
-                  onClick={() => goTo("ask")}
-                  className={cn(pill, "bg-white text-ink hover:bg-you max-sm:hidden short:hidden")}
-                >
-                  Ask them about it <ArrowRight />
-                </Button>
                 <Share className="font-semibold underline decoration-2 underline-offset-4 hover:text-you max-sm:hidden">
                   Share my result
                 </Share>
@@ -1400,6 +1445,9 @@ export function Next() {
                     className={cn(pill, small, "bg-white text-ink hover:bg-you")}
                   >
                     Start again
+                  </Button>
+                  <Button onClick={() => goTo("ask")} className={cn(pill, small, "bg-white text-ink hover:bg-you")}>
+                    More from the report
                   </Button>
                   <Star className="max-sm:px-4 sm:h-13" />
                 </Rise>

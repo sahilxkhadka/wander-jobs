@@ -16,7 +16,7 @@
 
 The World Economic Forum's Future of Jobs Report 2027 is 345 pages long, and most of it isn't about people who work in tech. Wander Jobs is the part that is, next to a US government forecast, today's job ads and what people already hand to AI. No charts and no dashboards: a crowd acts out every number, and **the one in yellow is you**.
 
-Then drop your CV. The crowd lines up by how long it would take you to learn each job, and every job comes with a five-step plan and a link to its roadmap on [roadmap.sh](https://roadmap.sh).
+Drop your CV and you get up to three jobs you could do next, each with a five-step plan and a link to its roadmap on [roadmap.sh](https://roadmap.sh). Behind them the whole crowd lines up by how long it would take you to learn each job. No CV at hand? Pick your job and it works from that.
 
 **Your CV never leaves your browser.** There is no server, no account, no tracking and no AI service behind it, so it's free to use and free to run.
 

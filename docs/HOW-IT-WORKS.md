@@ -2,6 +2,8 @@
 
 The page is one long scroll over one 3D stage. Each scene has two halves: something the crowd does (`src/world/`) and a panel with the words and controls (`src/ui/`). Scrolling picks the scene, and the crowd walks there.
 
+The path is short on purpose. Six stops are about the visitor: start, your job, to 2032, AI at work, next job, your plan. The rest of the report comes after those, and every stop is in the menu. A visitor whose CV was read can jump straight from their job to the next one. `src/ui/stops.ts` has the order, and `src/App.tsx` puts the scenes on the page in that order. A new scene almost always belongs in the second part.
+
 ## Where things are
 
 | Path                   | What it does                                                                                                          |
@@ -16,8 +18,9 @@ The page is one long scroll over one 3D stage. Each scene has two halves: someth
 | `src/world/crowd.ts`   | How the people move                                                                                                   |
 | `src/world/people.ts`  | What the people look like                                                                                             |
 | `src/world/scenes.ts`  | What the crowd does in each scene. `agree.ts`, `tasks.ts` and `move.ts` have one scene each, and `globe.ts` the globe |
-| `src/world/all.ts`     | The order of the scenes                                                                                               |
+| `src/world/all.ts`     | Every scene in one list                                                                                               |
 | `src/ui/panels.tsx`    | The words and controls for each scene. `agree.tsx`, `tasks.tsx` and `move.tsx` go with the scenes of the same name    |
+| `src/ui/stops.ts`      | The stops, their names and their order. `path.tsx` draws the line at the bottom, the menu and the sources             |
 | `src/ui/kit.tsx`       | Shared pieces: speech bubbles, headlines, and pins that follow a point in 3D                                          |
 | `src/ui/share.tsx`     | The window for sharing a result. `picture.ts` draws the picture, using `Stage.photo()` for the crowd                  |
 | `src/cv/`              | Reading a CV, see below                                                                                               |

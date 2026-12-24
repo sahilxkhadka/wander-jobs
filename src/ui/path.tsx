@@ -266,8 +266,8 @@ function Notes({ open, set }: { open: boolean; set: (v: boolean) => void }) {
           </a>{" "}
           by Minish Lab, and a list of about 70 things tech jobs are made of. Only what was found in it is remembered on
           this device, not its words, and “Forget my CV” clears that too. The file itself is never sent. If you ask for
-          a closer look, the text you see and agree to goes to an open AI model on Cloudflare’s servers, and only comes
-          back as a list of skills.
+          a closer look, the text you see and agree to goes to Gemma 4, an open AI model by Google that runs on
+          Cloudflare’s servers, and only comes back as a list of skills.
         </p>
         <p>
           What each job is made of, how long it might take to learn and who comes up as a match are this site’s own

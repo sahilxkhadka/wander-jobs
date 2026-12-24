@@ -75,6 +75,7 @@ export const WHAT = {
   aicheck: "checks whether an AI's answers are good, fair or safe",
 }
 
+// The first one is used. The others did about as well in the exam, but use up the free allowance much faster.
 export const MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/openai/gpt-oss-20b", "@cf/qwen/qwen3.8-27b"]
 export const MOST = 9000 // letters of a CV that are read
 const LINES = 160

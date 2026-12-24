@@ -62,7 +62,15 @@ It is off until these are set, on Vercel under Settings, Environment Variables:
 | `CLOUDFLARE_API_TOKEN`  | A Workers AI token, made on the same page                                   |
 | `CV_MODEL`              | Optional: another model. The first of `MODELS` in `server/ask.js` otherwise |
 
-`npm run exam` measures how many abilities a reader finds in 20 made-up CVs, and how many it gets wrong. `npm run exam -- --ask` runs the language models as well, with the same two settings.
+`npm run exam` measures how many abilities a reader finds in 20 made-up CVs, and how many it gets wrong. `npm run exam -- --ask` runs the language model as well, with the same two settings, and `--all` runs every model we compared. On 24 December 2026:
+
+| Reader                           | Found of 62 | Wrong          | Right job in the top three of 12 |
+| -------------------------------- | ----------- | -------------- | -------------------------------- |
+| In the browser                   | 35 (56%)    | 7 of 51 (14%)  | 10                               |
+| With Gemma 4 26B, the one we use | 56 (90%)    | 11 of 84 (13%) | 12                               |
+| With Qwen 3.8 27B                | 55 (89%)    | 6 of 72 (8%)   | 12                               |
+
+Qwen made fewer mistakes, but one CV costs about six times as much of the free daily allowance. The CVs are short and written for this test, so real ones will do differently.
 
 ## The other sources
 

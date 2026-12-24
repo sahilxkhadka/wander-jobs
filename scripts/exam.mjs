@@ -1,7 +1,7 @@
 // The exam: which abilities does a reader find in the made-up CVs of tests/fixtures/skills.txt?
 // Each CV lists the abilities it must find, and others that are fine to find. Anything else counts as wrong.
 //   npm run exam                      today's reader, no account needed
-//   npm run exam -- --ask [models]    also asks the language models, with CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN set
+//   npm run exam -- --ask [models]    also asks the language model the site uses, or the ones you name, or --all of them, with CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN set
 import "../tests/hooks.mjs"
 import { model as meanings, read } from "../tests/fixtures.mjs"
 import { ask, MODELS } from "../server/ask.js"
@@ -65,7 +65,7 @@ if (args.includes("--ask")) {
     process.exit(1)
   }
   const named = args.filter((x) => x.startsWith("@"))
-  for (const model of named.length ? named : MODELS) {
+  for (const model of named.length ? named : args.includes("--all") ? MODELS : MODELS.slice(0, 1)) {
     const time = []
     let failed = 0
     let made = 0

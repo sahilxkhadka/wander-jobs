@@ -527,7 +527,7 @@ export function Move() {
                   Reading it again, slowly
                 </Title>
                 <div className="mt-2 max-w-[34ch] sm:mt-5 sm:text-[1.25rem]">
-                  <p>An AI model is going through it line by line. This can take half a minute.</p>
+                  <p>An AI model is going through it line by line. It usually takes a few seconds.</p>
                   <button className={cn(quiet, "mt-3 text-[1rem]")} onClick={stay}>
                     Skip it
                   </button>

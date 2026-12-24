@@ -80,8 +80,8 @@ export function Start() {
             >
               Your tech job in 2032, acted out by 100 people
             </Title>
-            <Rise on={on} className="mt-[2.2svh] max-w-[62ch] items-center gap-x-8 gap-y-4 sm:mt-[2.6svh] sm:flex">
-              <p className="mb-4 max-w-[44ch] short:hidden sm:mb-0 sm:text-[1.1875rem]">
+            <Rise on={on} className="mt-[2.2svh] sm:mt-[2.6svh]">
+              <p className="mb-4 max-w-[44ch] text-balance short:hidden sm:max-w-none sm:text-[1.1875rem]">
                 See what 1,500 employers expect for your job, what AI already does in it, and which job could be next
                 for you.
               </p>
@@ -98,7 +98,7 @@ export function Start() {
                 onClick={back ? () => goTo("job") : findMe}
                 className={cn(
                   pill,
-                  "ml-2.5 shrink-0 border-2 border-ink align-middle max-sm:px-5 hover:bg-ink hover:text-white sm:-ml-4",
+                  "ml-2.5 shrink-0 border-2 border-ink align-middle max-sm:px-5 hover:bg-ink hover:text-white",
                 )}
               >
                 {back ? "Start over" : "Use my CV"}

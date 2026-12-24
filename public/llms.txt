@@ -1,0 +1,13 @@
+# Wander Jobs
+
+> Shows people in tech what may happen to their job by 2032 and how to get to the next one. Free, open source, no account. Based on the World Economic Forum's Future of Jobs Report 2027, the US Bureau of Labor Statistics, Indeed Hiring Lab, O*NET and the Anthropic Economic Index.
+
+The page itself is an interactive 3D scene, so it's hard to read as text. To get its numbers, use the MCP server at https://jobs.wanderpx.com/mcp (Streamable HTTP, no key). It covers 28 tech jobs, 70 abilities, career moves with learning plans, and what employers in 55 countries expect. It never needs a CV, a name or contact details.
+
+## Docs
+
+- [Use it from an AI assistant](https://raw.githubusercontent.com/sahilxkhadka/wander-jobs/main/docs/AI-ASSISTANTS.md): the MCP server, the agent skill and the command line
+- [The career-move skill](https://raw.githubusercontent.com/sahilxkhadka/wander-jobs/main/plugins/wander-jobs/skills/career-move/SKILL.md): how to suggest a career move well
+- [Where the numbers come from](https://raw.githubusercontent.com/sahilxkhadka/wander-jobs/main/README.md): sources, licences and limits
+- [Privacy](https://raw.githubusercontent.com/sahilxkhadka/wander-jobs/main/PRIVACY.md)
+- [Code](https://github.com/sahilxkhadka/wander-jobs)

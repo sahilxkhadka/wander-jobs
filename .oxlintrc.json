@@ -8,5 +8,5 @@
     "react/set-state-in-effect": "off",
     "react-hooks/exhaustive-deps": "off"
   },
-  "ignorePatterns": ["dist"]
+  "ignorePatterns": ["dist", "plugins/wander-jobs/skills/career-move/scripts/jobs.mjs"]
 }

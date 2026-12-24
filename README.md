@@ -10,6 +10,8 @@
 
 [![Check](https://github.com/sahilxkhadka/wander-jobs/actions/workflows/check.yml/badge.svg)](https://github.com/sahilxkhadka/wander-jobs/actions/workflows/check.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-ff4f2e)](LICENSE)
+[![MCP server](https://img.shields.io/badge/MCP-server-8a3ffc)](docs/AI-ASSISTANTS.md#the-mcp-server)
+[![Agent skill](https://img.shields.io/badge/agent-skill-8a3ffc)](docs/AI-ASSISTANTS.md#the-skill-in-other-assistants)
 [![Pull requests welcome](https://img.shields.io/badge/pull_requests-welcome-2a49f5)](CONTRIBUTING.md)
 
 </div>
@@ -18,12 +20,32 @@ The World Economic Forum's Future of Jobs Report 2027 is 345 pages long, and mos
 
 Drop your CV and you get up to three jobs you could do next, each with a five-step plan and a link to its roadmap on [roadmap.sh](https://roadmap.sh). Behind them the whole crowd lines up by how long it would take you to learn each job. No CV at hand? Pick your job and it works from that.
 
-**Your CV is read in your browser, and nothing is sent unless you say yes.** There is no account and no tracking. If you ask for a closer look, you see the exact text first, without your name and contact details, and an open AI model reads it once.
+**Your CV is read in your browser, and nothing is sent unless you say yes.** There is no account and no tracking. If you ask for a closer look, you see the exact text first, without your name and contact details, and an open AI model reads it once. [More on privacy](PRIVACY.md).
 
 |                                                                                         |                                                                                                    |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | ![28 people holding up job signs](docs/signs.jpg) **Find your job** in the crowd        | ![A sun at the end of its path, and a crowd of 108](docs/years.jpg) **Drag the sun** to 2032       |
 | ![Little people standing on a globe](docs/world.jpg) **Spin the world** to your country | ![Jobs lined up by months of learning](docs/cv.jpg) **Drop your CV** and see who you could be next |
+
+## Ask your AI assistant
+
+"Read my CV and tell me where my job is heading." Claude, Cursor, Copilot, Codex and others can use everything Wander Jobs knows. It's free and needs no key.
+
+**Claude Code**, with the skill and the MCP server in one plugin:
+
+```
+/plugin install wander-jobs --marketplace sahilxkhadka/wander-jobs
+```
+
+**Any assistant that supports skills:**
+
+```sh
+npx skills add sahilxkhadka/wander-jobs
+```
+
+**Any app that speaks MCP:** connect it to `https://jobs.wanderpx.com/mcp`.
+
+Your assistant reads the CV itself and passes on only which abilities it saw, never the CV. [How to set it up, and what you can ask](docs/AI-ASSISTANTS.md).
 
 ## Run it
 
@@ -51,6 +73,7 @@ You don't need to know 3D to help. Some of the most useful changes are a single 
 - Something broken, or a CV read wrong? [Open an issue](https://github.com/sahilxkhadka/wander-jobs/issues/new/choose).
 - A question or a rough idea? [Start a discussion](https://github.com/sahilxkhadka/wander-jobs/discussions).
 - Curious how a CV gets read inside the browser, or how the crowd runs on a slow laptop? Read [how it works](docs/HOW-IT-WORKS.md).
+- Want to know what changed? See [what's new](CHANGELOG.md).
 
 If the site helped you, a star helps other people find it.
 

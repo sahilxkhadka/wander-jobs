@@ -1,0 +1,13 @@
+{
+  "name": "wander-jobs",
+  "owner": { "name": "sahilxkhadka", "url": "https://github.com/sahilxkhadka" },
+  "description": "Career moves for people in tech, from the Wander Jobs project.",
+  "plugins": [
+    {
+      "name": "wander-jobs",
+      "source": "./plugins/wander-jobs",
+      "description": "Find out where your tech job is heading by 2032, and plan the way to your next one.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 dist
 package-lock.json
 public/cv
+plugins/wander-jobs/skills/career-move/scripts/jobs.mjs
 src/data/geo.json
 src/data/places.json
 scripts/*.txt

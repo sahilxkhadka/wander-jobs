@@ -1,6 +1,6 @@
 {
   "name": "wander-jobs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "See what the Future of Jobs Report 2027 means for your tech job, acted out by 100 little people. Drop your CV and see where you could go next.",
   "keywords": [
@@ -10,6 +10,8 @@
     "cv",
     "resume",
     "roadmap",
+    "mcp",
+    "agent-skills",
     "threejs",
     "react",
     "gsap",
@@ -26,14 +28,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/cv.mjs && node scripts/licences.mjs",
+    "build": "vite build && node scripts/cv.mjs && node scripts/licences.mjs && node scripts/check-keys.mjs dist",
     "preview": "vite preview",
-    "check": "npm run format:check && npm run lint && npm run types && npm test",
+    "check": "npm run format:check && npm run lint && npm run types && npm run keys && npm test",
     "lint": "oxlint",
     "types": "tsc --noEmit",
     "test": "node --import ./tests/hooks.mjs --test \"tests/*.test.mjs\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "keys": "node scripts/check-keys.mjs",
+    "agent": "node scripts/agent.mjs",
+    "live": "node scripts/check-live.mjs",
     "people": "node scripts/check-cv.mjs",
     "exam": "node scripts/exam.mjs",
     "hiring": "node scripts/hiring.mjs && prettier --write src/data/hiring.json",
@@ -46,6 +51,7 @@
   "dependencies": {
     "@fontsource-variable/mona-sans": "^5.3.1",
     "@gsap/react": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.6.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -63,9 +69,11 @@
     "three": "^0.188.0",
     "topojson-client": "^3.1.0",
     "tw-animate-css": "^1.5.0",
+    "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/d3-geo": "^3.1.1",
     "@types/react": "^19.3.4",

@@ -24,8 +24,10 @@ The path is short on purpose. Six stops are about the visitor: start, your job, 
 | `src/ui/kit.tsx`       | Shared pieces: speech bubbles, headlines, and pins that follow a point in 3D                                          |
 | `src/ui/share.tsx`     | The window for sharing a result. `picture.ts` draws the picture, using `Stage.photo()` for the crowd                  |
 | `src/cv/`              | Reading a CV, see below                                                                                               |
-| `api/`, `server/`      | The closer look at a CV, the only part that runs on a server                                                          |
-| `scripts/`             | Building the CV reader, the licence list and the map data                                                             |
+| `api/`, `server/`      | The two parts that run on a server: the closer look at a CV, and the MCP server                                       |
+| `src/agent/`           | What AI assistants are told. `npm run agent` packs it into one file                                                   |
+| `plugins/`             | The skill and the Claude Code plugin, with that file inside                                                           |
+| `scripts/`             | Building the CV reader, the file for AI assistants, the licence list and the map data, and looking for keys           |
 | `tests/`               | Checks for the CV reader and the data, with made-up CVs and other documents in `tests/fixtures/`                      |
 
 ## Reading a CV
@@ -71,6 +73,21 @@ It is off until these are set, on Vercel under Settings, Environment Variables:
 | With Qwen 3.8 27B                | 55 (89%)    | 6 of 72 (8%)   | 12                               |
 
 Qwen made fewer mistakes, but one CV costs about six times as much of the free daily allowance. The CVs are short and written for this test, so real ones will do differently.
+
+## For AI assistants
+
+[AI-ASSISTANTS.md](AI-ASSISTANTS.md) is the guide for people who use it. Behind it:
+
+- `src/agent/answers.ts` turns the site's data and `match.ts` into plain text. An assistant and the site can't disagree, because they run the same code.
+- `src/agent/cli.ts` is the command line around it. `npm run agent` packs both into `jobs.mjs`, one file without packages. It is committed, so the skill works straight from GitHub. A test fails when it's out of date, and the weekly job ads update rebuilds it.
+- `server/mcp.js` offers the same answers as MCP tools, and `api/mcp.js` with a line in `vercel.json` puts them at `/mcp`. It keeps no sessions, and works with clients from before and after the 2026 change to MCP.
+- The tools take ids from fixed lists and short names, and there is no field a CV would fit in. Keep it that way.
+
+`server.json` describes the server for the [MCP registry](https://registry.modelcontextprotocol.io). To list a new version, change the version in `package.json`, `server.json`, `plugin.json` and `server/mcp.js` (a test checks that they match), and run the "MCP registry" workflow once the site is live.
+
+## Keys
+
+The only keys are the two Cloudflare settings above. They live in Vercel and in GitHub's secrets, never in a file. `npm run keys` looks for anything shaped like a key in the repository, and `npm run build` ends by looking for the real values in the finished site. Vercel has them while it builds, so a key in the page stops the site from going live.
 
 ## The other sources
 

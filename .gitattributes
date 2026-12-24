@@ -2,3 +2,4 @@
 public/cv/meanings.json linguist-generated -diff
 src/data/geo.json linguist-generated -diff
 tests/fixtures/*.txt linguist-documentation
+plugins/wander-jobs/skills/career-move/scripts/jobs.mjs linguist-generated -diff

@@ -9,17 +9,18 @@ You need Node 22.18 or newer.
 ```sh
 npm install
 npm run dev      # the site, updating as you type
-npm run check    # formatting, code mistakes, types and tests. The same thing GitHub runs
+npm run check    # formatting, code mistakes, types, keys and tests. The same thing GitHub runs
 npm run format   # fixes the formatting for you
 npm run hiring   # fetches today's job ad figures. GitHub does this once a week
+npm run agent    # rebuilds the file AI assistants use, after a change to the data or the matching
 npm run people   # what each made-up person would be told about their CV
 ```
 
-[How it works](docs/HOW-IT-WORKS.md) explains where everything is.
+[How it works](docs/HOW-IT-WORKS.md) explains where everything is. If you work with an AI coding assistant, [AGENTS.md](AGENTS.md) tells it the rules.
 
 ## Small changes with a recipe
 
-**Teach the CV reader a new word.** Find the ability in `ABILITIES` in `src/cv/know.ts` and add the word to its list. The comment at the top of the list explains the signs like `!` and `*`. Then run `npm run people`.
+**Teach the CV reader a new word.** Find the ability in `ABILITIES` in `src/cv/know.ts` and add the word to its list. The comment at the top of the list explains the signs like `!` and `*`. Then run `npm run people`, and `npm run agent` so AI assistants learn it too.
 
 **Point a job to a better roadmap.** Change its line in `src/data/roadmaps.ts`. Jobs without a roadmap of their own also need a short reason why this one is close. `npm run links` checks that every page still exists.
 
@@ -27,12 +28,15 @@ npm run people   # what each made-up person would be told about their CV
 
 **Say a task better.** The eight tasks of each job are in `src/data/tasks.ts`, a short name and a sentence each. Keep the meaning of the original, which `npm run tasks` prints.
 
+**Improve what AI assistants say.** The answers are in `src/agent/answers.ts`, and the instructions for a good career talk are in `plugins/wander-jobs/skills/career-move/SKILL.md`. Try your change with a real assistant and tell us what it said before and after.
+
 **Make a sentence clearer.** The words are in `src/ui/` and `src/data/report.ts`.
 
 ## Good places to start
 
 - CVs in other languages. The reader works best in English, and `src/cv/kind.ts` and `src/cv/know.ts` are where that changes.
 - The 15 jobs that only have a "closest" roadmap.
+- Trying the MCP server or the skill in an assistant we haven't named in [the guide](docs/AI-ASSISTANTS.md), and adding how to set it up.
 - Trying the site on a real, cheap phone and telling us how it feels.
 - Trying it with a screen reader, or with only a keyboard.
 - Small phones held sideways, where some labels in the last scene sit very close together.

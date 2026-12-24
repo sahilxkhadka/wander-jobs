@@ -66,36 +66,45 @@ if (args.includes("--ask")) {
   }
   const named = args.filter((x) => x.startsWith("@"))
   for (const model of named.length ? named : MODELS) {
-    const alone = []
-    const mixed = []
     const time = []
     let failed = 0
     let made = 0
     let read = 0
     let wrote = 0
-    for (const cv of cvs) {
+    const one = async (cv) => {
       const t = performance.now()
-      let found = []
       try {
         const x = await ask(hide(cv.text), { account, token, model })
-        found = x.found
         made += x.dropped
         read += x.usage?.prompt_tokens ?? 0
         wrote += x.usage?.completion_tokens ?? 0
+        if (loud) console.log(`  ${cv.name}: ${x.found.map((f) => f.id + f.level).join(" ")}`)
+        return x.found
       } catch (e) {
         failed++
         console.log(`  ${cv.name}: ${e.why ?? "error"} ${e.status ?? ""} ${e.message}`)
         if (e.why === "full") process.exit(1)
+        return []
+      } finally {
+        time.push((performance.now() - t) / 1000)
       }
-      time.push((performance.now() - t) / 1000)
-      alone.push(both({}, found))
-      mixed.push(both(cv.quick.have, found, cv.quick.id))
     }
+    // Four at a time. One first, so a wrong setting shows at once and doesn't use up the day's allowance.
+    console.log(`\n${model}`)
+    const found = [await one(cvs[0])]
+    if (failed) continue
+    for (let i = 1; i < cvs.length; i += 4) found.push(...(await Promise.all(cvs.slice(i, i + 4).map(one))))
     time.sort((a, b) => a - b)
     console.log(
-      `\n${model}: ${failed} failed, ${made} made-up entries dropped, ${Math.round(read / cvs.length)} tokens in and ${Math.round(wrote / cvs.length)} out per CV, usually ${time[time.length >> 1].toFixed(1)} s, at most ${time.at(-1).toFixed(1)} s`,
+      `${model}: ${failed} failed, ${made} made-up entries dropped, ${Math.round(read / cvs.length)} tokens in and ${Math.round(wrote / cvs.length)} out per CV, usually ${time[time.length >> 1].toFixed(1)} s, at most ${time.at(-1).toFixed(1)} s`,
     )
-    mark("Alone", alone)
-    mark("With the quick reader", mixed)
+    mark(
+      "Alone",
+      found.map((f) => both({}, f)),
+    )
+    mark(
+      "With the quick reader",
+      found.map((f, i) => both(cvs[i].quick.have, f, cvs[i].quick.id)),
+    )
   }
 }

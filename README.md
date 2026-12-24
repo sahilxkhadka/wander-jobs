@@ -6,7 +6,7 @@
 
 ### [jobs.wanderpx.com](https://jobs.wanderpx.com)
 
-[![The crowd forms the number 2032, holds up job signs, loses 10 people and gains 18, then lines up behind someone's CV](docs/demo.webp)](https://jobs.wanderpx.com)
+[![The crowd forms the number 2032, holds up job signs, loses 10 people and gains 18, sits down at desks with robots, lines up by someone's CV and jumps along a five-step plan](docs/demo.webp)](https://jobs.wanderpx.com)
 
 [![Check](https://github.com/sahilxkhadka/wander-jobs/actions/workflows/check.yml/badge.svg)](https://github.com/sahilxkhadka/wander-jobs/actions/workflows/check.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-ff4f2e)](LICENSE)
@@ -22,10 +22,11 @@ Drop your CV and you get up to three jobs you could do next, each with a five-st
 
 **Your CV is read in your browser, and nothing is sent unless you say yes.** There is no account and no tracking. If you ask for a closer look, you see the exact text first, without your name and contact details, and an open AI model reads it once. [More on privacy](PRIVACY.md).
 
-|                                                                                         |                                                                                                    |
-| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| ![28 people holding up job signs](docs/signs.jpg) **Find your job** in the crowd        | ![A sun at the end of its path, and a crowd of 108](docs/years.jpg) **Drag the sun** to 2032       |
-| ![Little people standing on a globe](docs/world.jpg) **Spin the world** to your country | ![Jobs lined up by months of learning](docs/cv.jpg) **Drop your CV** and see who you could be next |
+|                                                                                                                               |                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![28 people holding up job signs](docs/signs.jpg) **Find your job** in the crowd                                              | ![A sun at the end of its path, and a crowd of 108](docs/years.jpg) **Drag the sun** to 2032                             |
+| ![People at eight desks, six of them with a robot next to them](docs/tasks.jpg) **See which tasks** people already hand to AI | ![Jobs lined up by months of learning, three of them marked](docs/cv.jpg) **Drop your CV** and see who you could be next |
+| ![Five stepping stones leading to 2032](docs/plan.jpg) **Walk the plan**, five steps to that job                              | ![Little people standing on a globe turned to Germany](docs/world.jpg) **Spin the world** to your country                |
 
 ## Ask your AI assistant
 

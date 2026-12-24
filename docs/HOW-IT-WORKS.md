@@ -45,6 +45,10 @@ It works best with CVs in English. Scans, photos, locked PDFs and old `.doc` fil
 
 `npm run tasks` takes the eight tasks that people in a job rate as most important, and looks up whether the Anthropic Economic Index saw any use for them. Anthropic only counts a task when there is enough work-related use, so "no robot" means "not seen much", not "impossible". Tasks too new for that index to know are left out. Run it by hand when either source has a new release. A test fails until every new task has its plain words.
 
+## The globe
+
+Zooming in doesn't make the ball bigger. It spreads the map over the ball like a magnifying glass, so the globe never covers the words. `spread()` in `src/world/globe.ts` does this for the people and the taps, and the shader does the same for the map. When the globe comes to rest close up, a sharper map of the part in front is painted. On a touch screen, a tap where several countries sit under one finger zooms in instead of guessing.
+
 ## Slow machines
 
 `stage.ts` has four levels of detail (`LEVELS`). The page starts on one that suits the machine and steps down when frames take too long. As a last resort it only draws while something is happening, and without 3D at all the words still work. The whole crowd is 110,000 to 160,000 triangles a frame, shadows included, so keep new shapes simple.

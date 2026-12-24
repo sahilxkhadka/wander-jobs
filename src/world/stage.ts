@@ -32,6 +32,10 @@ export type Scene = {
   drag?: (p: Ptr, s: Stage) => void
   up?: (p: Ptr, s: Stage) => void
   hold?: boolean
+  /** Two fingers: how much further apart they are than a moment ago, and where their middle is and went. */
+  pinch?: (by: number, p: { x: number; y: number; dx: number; dy: number }, s: Stage) => void
+  /** Whether one finger on the scene's own thing moves that thing up and down too, instead of the page. */
+  grips?: () => boolean
   hover?: (a: Agent | null, p: Ptr, s: Stage) => string | void
 }
 export type Ptr = {
@@ -110,6 +114,8 @@ export class Stage {
     id: number
     moved: boolean
   } | null = null
+  private fingers = new Map<number, { x: number; y: number }>()
+  private pinching = false
   private sun = new THREE.Vector3(300, 420, 160)
   hot: Agent | null = null
   snap = false
@@ -118,6 +124,7 @@ export class Stage {
   since = 0
   aim: THREE.Vector3 | null = null
   lastRay: THREE.Ray | null = null
+  lastTap = { x: 0, y: 0, mouse: true }
   level = 3
   still = false
   busy = 0 // still: only draw while something is happening. busy: when that last was.
@@ -175,6 +182,7 @@ export class Stage {
     const s = this.scenes.find((x) => x.id === id)
     if (!s || s === this.scene) return
     this.scene?.leave?.()
+    this.pinching = false
     this.scene = s
     this.since = 0
     this.crowd.dress(s.floor)
@@ -470,18 +478,23 @@ export class Stage {
     }
     return best
   }
+  /** The line from the camera through a point on the screen. */
+  rayAt(x: number, y: number) {
+    const r = new THREE.Raycaster()
+    r.setFromCamera(new THREE.Vector2((x / this.W) * 2 - 1, -(y / this.H) * 2 + 1), this.cam)
+    return r.ray
+  }
   private read(e: PointerEvent): Ptr {
     const x = e.clientX
     const y = e.clientY
-    const r = new THREE.Raycaster()
-    r.setFromCamera(new THREE.Vector2((x / this.W) * 2 - 1, -(y / this.H) * 2 + 1), this.cam)
-    const g = r.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3())
+    const ray = this.rayAt(x, y)
+    const g = ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3())
     return {
       x,
       y,
       dx: this.ptr ? x - this.ptr.x : 0,
       dy: this.ptr ? y - this.ptr.y : 0,
-      ray: r.ray,
+      ray,
       ground: g,
       mouse: e.pointerType === "mouse",
     }
@@ -502,6 +515,23 @@ export class Stage {
       this.crowd.grab = null
     }
   }
+  // Moves one of two fingers and tells the scene what the pair did. False when there is no pair.
+  private spread(e: PointerEvent) {
+    const f = this.fingers.get(e.pointerId)
+    if (!f || !this.pinching) {
+      if (f) Object.assign(f, { x: e.clientX, y: e.clientY })
+      return false
+    }
+    const pair = () => {
+      const [a, b] = [...this.fingers.values()]
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)) }
+    }
+    const was = pair()
+    Object.assign(f, { x: e.clientX, y: e.clientY })
+    const now = pair()
+    this.scene.pinch!(now.d / was.d, { x: now.x, y: now.y, dx: now.x - was.x, dy: now.y - was.y }, this)
+    return true
+  }
   private listen() {
     const el = this.canvas
     const wake = () => this.wake()
@@ -511,8 +541,11 @@ export class Stage {
     addEventListener(
       "pointermove",
       (e) => {
-        const p = this.read(e)
+        if (this.spread(e)) return
         const d = this.pressed
+        // A second finger that nobody asked for would make everything jump between the two.
+        if (d && d.id !== e.pointerId) return
+        const p = this.read(e)
         this.ptr = p
         if (e.target === el || d) this.aim = p.ground
         else if (p.mouse) this.aim = null
@@ -556,10 +589,23 @@ export class Stage {
     )
     el.addEventListener("pointerdown", (e) => {
       if (e.button) return
+      if (e.pointerType === "touch") {
+        // A finger whose end we never heard of can't be on the glass any more when a new first one lands.
+        if (e.isPrimary) {
+          this.fingers.clear()
+          this.pinching = false
+        }
+        this.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+        if (this.fingers.size > 1) {
+          if (this.pressed?.own && this.scene.pinch) this.pinching = true
+          return
+        }
+      }
       const p = this.read(e)
       this.ptr = p
       this.aim = p.ground
       this.lastRay = p.ray
+      this.lastTap = { x: p.x, y: p.y, mouse: p.mouse }
       const a = this.under(p.x, p.y, p.mouse ? 1 : 1.5)
       this.pressed = {
         x: p.x,
@@ -577,6 +623,17 @@ export class Stage {
       }
     })
     const end = (e: PointerEvent) => {
+      this.fingers.delete(e.pointerId)
+      if (this.pinching) {
+        if (this.fingers.size === 1) {
+          // The finger that stays goes on dragging from where it is.
+          const [[id, f]] = this.fingers
+          this.pinching = false
+          this.pressed = { ...this.pressed!, id, moved: true }
+          if (this.ptr) this.ptr = { ...this.ptr, x: f.x, y: f.y }
+        }
+        return
+      }
       const d = this.pressed
       if (!d || d.id !== e.pointerId) return
       this.pressed = null
@@ -593,6 +650,24 @@ export class Stage {
     }
     el.addEventListener("pointerup", end)
     el.addEventListener("pointercancel", end)
+    // Tells the browser to leave these fingers to us, or it would scroll or zoom the page.
+    const ours = (e: TouchEvent) => {
+      const more = e.touches.length > 1 && this.scene.pinch
+      if ((more || this.scene.grips?.()) && this.pressed?.own && e.cancelable) e.preventDefault()
+    }
+    el.addEventListener("touchstart", ours, { passive: false })
+    el.addEventListener("touchmove", ours, { passive: false })
+    // Two fingers on a trackpad arrive as a wheel with the control key down.
+    el.addEventListener(
+      "wheel",
+      (e) => {
+        if (!e.ctrlKey || !this.scene.pinch) return
+        e.preventDefault()
+        const by = Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.01)
+        this.scene.pinch(by, { x: e.clientX, y: e.clientY, dx: 0, dy: 0 }, this)
+      },
+      { passive: false },
+    )
     document.addEventListener("pointerleave", () => {
       this.ptr = null
       this.aim = null

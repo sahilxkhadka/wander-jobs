@@ -45,6 +45,7 @@ export type State = {
   duty: number // which of your eight tasks is open, -1 for none
   adsIn: string // where the job ads are counted
   country: number
+  zoom: 0 | 1 | 2 // the globe: from afar, closer, as close as it gets
   done: string[]
   end: boolean
   say: { i: number; text: string; k: number } | null
@@ -85,6 +86,7 @@ export const useStore = create<State>(() => ({
   duty: -1,
   adsIn: "US",
   country: 0,
+  zoom: 0,
   done: load<string[]>("steps", []),
   end: false,
   say: null,

@@ -2,7 +2,7 @@ import * as THREE from "three"
 import { ASKS, JOBS, PLACES, RANKED, SKILLS, TASKS, find } from "../data/report"
 import { ask, calm, get, job, live, phone, put, say, split } from "../state"
 import { dice, type Agent } from "./crowd"
-import { Globe } from "./globe"
+import { CLOSEST, Globe } from "./globe"
 import { layer } from "./people"
 import { floorText, shape, signs, stickers } from "./paint"
 import { at, env, piece, poster, shadowOf } from "./poster"
@@ -1209,18 +1209,39 @@ const PLANET: Scene = {
   },
   tick: (dt, s, on) => {
     if (!globe.held && !globe.aim) {
-      spin *= Math.exp(-dt * 1.6)
-      tip *= Math.exp(-dt * 1.6)
-      if (s.scene === PLANET && !get().place && Math.abs(spin) < 0.12) spin = 0.12
+      const slow = Math.exp(-dt * Math.min(9, 1.4 + globe.zoom * 1.2))
+      spin *= slow
+      tip *= slow
+      if (s.scene === PLANET && !get().place && globe.zoom < 1.2 && Math.abs(spin) < 0.12) spin = 0.12
       globe.turn(spin * dt, tip * dt)
     }
+    // A finger that stops before it lets go doesn't throw the globe.
+    if (globe.held) {
+      spin *= Math.exp(-dt * 12)
+      tip *= Math.exp(-dt * 12)
+    }
     globe.group.position.y = lerp(-8, GY + Math.sin(s.time * 1.5) * 0.05, on)
-    globe.tick(dt, s.time)
+    globe.tick(dt, s.time, s)
+    const zoom = globe.zoomTo > 9.9 ? 2 : globe.zoomTo > 1.01 ? 1 : 0
+    if (get().zoom !== zoom) put({ zoom })
   },
-  hover: (_a, p) => {
+  hover: (_a, p, s) => {
     const c = globe.hit(p.ray)
-    globe.hover = c?.id ?? 0
-    return c ? (c.id ? "pointer" : "grab") : ""
+    globe.hover = c ? (globe.near(s, p.x, p.y, 9)[0]?.id ?? c.id) : 0
+    return c ? (globe.hover ? "pointer" : "grab") : ""
+  },
+  leave: () => {
+    globe.zoomTo = 1
+    globe.held = false
+  },
+  // Close up, one finger moves the map every way. From afar, up and down still scroll the page.
+  grips: () => globe.zoomTo > 1.15,
+  pinch: (by, p, s) => {
+    const c = s.project(T.copy(globe.group.position))
+    globe.aim = null
+    spin = tip = 0
+    globe.scale(by, p.x - c.x, p.y - c.y)
+    globe.pull(p.dx, p.dy)
   },
   down: (p) => {
     if (!globe.hit(p.ray)) return false
@@ -1230,22 +1251,37 @@ const PLANET: Scene = {
     return true
   },
   drag: (p, s) => {
-    const k = s.mob ? 0.0085 : 0.0048
-    globe.turn(p.dx * k, s.mob ? 0 : p.dy * k)
-    spin = damp(spin, p.dx * k * 60, 20, 0.016)
-    tip = s.mob ? 0 : damp(tip, p.dy * k * 60, 20, 0.016)
+    const dy = s.mob && !PLANET.grips!() ? 0 : p.dy
+    globe.pull(p.dx, dy)
+    // A push keeps going a little, and less so from close by.
+    const k = 60 / globe.px / globe.zoom
+    spin = damp(spin, clamp(p.dx * k, -4, 4), 20, 0.016)
+    tip = damp(tip, clamp(dy * k, -4, 4), 20, 0.016)
   },
   up: () => {
     globe.held = false
   },
   tap: (a, _p, s) => {
     const c = s.lastRay && globe.hit(s.lastRay)
-    if (c?.id) {
-      onCountry(c.id)
-      return true
+    if (!c) return !a
+    const { x, y, mouse } = s.lastTap
+    const people = globe.near(s, x, y, mouse ? 9 : 22)
+    // A finger covers a lot of small countries at once. Then the globe comes closer, and the next tap decides.
+    if (!mouse && globe.zoomTo < CLOSEST * 0.9) {
+      const around = new Set(
+        range(8).map((i) => globe.hit(s.rayAt(x + Math.cos(i * 0.785) * 13, y + Math.sin(i * 0.785) * 13))?.id ?? 0),
+      )
+      around.delete(0)
+      around.delete(c.id)
+      const clear = people.length && people[0].d < 8 && (people[1]?.d ?? 99) > 16
+      if (!clear && (people.length > 1 || around.size > 1)) {
+        globe.glide(2.6, c.lon, c.lat)
+        return true
+      }
     }
-    if (c) return true
-    return !a
+    const id = people[0]?.id ?? c.id
+    if (id) onCountry(id)
+    return true
   },
 }
 export let onCountry: (id: number) => void = () => {}

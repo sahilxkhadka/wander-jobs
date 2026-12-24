@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import * as THREE from "three"
-import { ArrowRight, Search } from "lucide-react"
+import { ArrowRight, Minus, Plus, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Command, CommandEmpty, CommandItem, CommandList } from "@/components/ui/command"
 import { Slider } from "@/components/ui/slider"
@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
 import { ASKS, AVERAGE, JOBS, PLACES, RANKED, SKILLS, WORLD, find, jobOf, type Place } from "../data/report"
 import { fx } from "../sound"
 import { ask, calm, get, hush, job, live, phone, put, say, split, useStore } from "../state"
-import { COUNTRY, EARTH, hereId } from "../world/globe"
+import { COUNTRY, EARTH, hereId, LABELS } from "../world/globe"
 import {
   blocksAt,
   cheerOn,
@@ -24,6 +24,7 @@ import {
   gone,
   lineAt,
   nextUp,
+  range,
   rankOf,
   setOnCountry,
   setOnJob,
@@ -1021,8 +1022,61 @@ export function Night() {
 
 /* 9 */
 const vs = (n: number, w: number) => (Math.abs(n - w) <= 2 ? "about the same as everywhere" : `${w} worldwide`)
+// One of the names that show up on the map close by. The globe decides which country it belongs to.
+function Name({ i }: { i: number }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  return (
+    <Pin
+      at={() => {
+        const l = globe.labels[i]
+        if (l && ref.current && ref.current.textContent !== l.name) ref.current.textContent = l.name
+        return l?.at ?? null
+      }}
+    >
+      <span
+        ref={ref}
+        aria-hidden
+        className="block -translate-x-1/2 text-[.8125rem] leading-none font-bold whitespace-nowrap text-ink [-webkit-text-stroke:3px_#fff] [paint-order:stroke_fill]"
+      />
+    </Pin>
+  )
+}
+// Plus and minus, at the lower right of the ball.
+function Zoom({ zoom }: { zoom: number }) {
+  const go = (by: number) => {
+    fx.click()
+    globe.glide(by)
+  }
+  return (
+    <Pin
+      at={(s) => {
+        const r = s.mob ? 0.98 : 0.86
+        return P3.set(5.2 * r, s.mob ? -4.1 : -3.4, 0).add(globe.group.position)
+      }}
+    >
+      <div className="pointer-events-auto flex -translate-x-1/2 -translate-y-1/2 flex-col gap-1.5">
+        {(
+          [
+            ["Zoom in", Plus, 2, zoom > 1],
+            ["Zoom out", Minus, 0.5, zoom < 1],
+          ] as const
+        ).map(([label, Icon, by, off]) => (
+          <button
+            key={label}
+            aria-label={label}
+            disabled={off}
+            onClick={() => go(by)}
+            className="grid size-11 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-you hover:text-ink disabled:bg-ink/45 disabled:hover:text-white"
+          >
+            <Icon className="size-5" aria-hidden />
+          </button>
+        ))}
+      </div>
+    </Pin>
+  )
+}
 export function World() {
-  const { place, country } = useStore()
+  const { place, country, zoom, flat } = useStore()
   const p: Place | undefined = PLACES[place]
   const c = COUNTRY(country)
   const [q, setQ] = useState("")
@@ -1137,6 +1191,8 @@ export function World() {
           <div ref={foot} className="absolute inset-x-5 bottom-[5rem] sm:hidden">
             {facts()}
           </div>
+          {on && zoom > 0 && range(LABELS).map((i) => <Name key={i} i={i} />)}
+          {on && !flat && <Zoom zoom={zoom} />}
           {on && c && (
             <Pin
               clamp={12}
@@ -1158,7 +1214,7 @@ export function World() {
     if (!c) {
       return (
         <p className="mt-5 max-w-[34ch] sm:text-[1.25rem]">
-          Every little person is a country in the report. Spin the globe and tap one.
+          Every little person is a country in the report. Spin the globe and tap one, or zoom in where it’s crowded.
         </p>
       )
     }

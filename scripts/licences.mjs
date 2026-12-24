@@ -2,6 +2,24 @@
 import fs from "node:fs"
 const HERE = [
   [
+    "Job ads by kind of work, as numbers per 100 in February 2020, from Indeed Hiring Lab",
+    "https://github.com/hiring-lab/job_postings_tracker",
+    "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "Only a few of the figures are used, rounded to whole numbers.",
+  ],
+  [
+    "O*NET 31.1 Database, what people do in each job",
+    "https://www.onetcenter.org/database.html",
+    "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+    "This site includes information from the O*NET 31.1 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. The tasks were shortened and put in other words. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+  ],
+  [
+    "Anthropic Economic Index, labor market impacts, December 2026",
+    "https://huggingface.co/datasets/Anthropic/EconomicIndex",
+    "CC BY, https://creativecommons.org/licenses/by/4.0/",
+    "Only used to tell whether a task had any use.",
+  ],
+  [
     "potion-base-8M, the language model that reads a CV (a smaller copy, cut to the words a CV needs)",
     "https://huggingface.co/minishlab/potion-base-8M",
     "MIT",

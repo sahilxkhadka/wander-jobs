@@ -4,23 +4,25 @@ The page is one long scroll over one 3D stage. Each scene has two halves: someth
 
 ## Where things are
 
-| Path                   | What it does                                                                                         |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `src/data/report.ts`   | Every number from the report, with page numbers, and what it means in plain words                    |
-| `src/data/places.json` | Countries, regions and industries                                                                    |
-| `src/data/roadmaps.ts` | The roadmap.sh page for each job, and why it's the closest one for jobs without their own            |
-| `src/state.ts`         | What the visitor has chosen, and where they are on the page                                          |
-| `src/world/stage.ts`   | Camera, light, touch, and drawing less on slow machines                                              |
-| `src/world/crowd.ts`   | How the people move                                                                                  |
-| `src/world/people.ts`  | What the people look like                                                                            |
-| `src/world/scenes.ts`  | What the crowd does in each scene. `move.ts` has the CV scene and `globe.ts` the globe               |
-| `src/world/all.ts`     | The order of the scenes                                                                              |
-| `src/ui/panels.tsx`    | The words and controls for each scene. `move.tsx` has the ones for the CV                            |
-| `src/ui/kit.tsx`       | Shared pieces: speech bubbles, headlines, and pins that follow a point in 3D                         |
-| `src/ui/share.tsx`     | The window for sharing a result. `picture.ts` draws the picture, using `Stage.photo()` for the crowd |
-| `src/cv/`              | Reading a CV, see below                                                                              |
-| `scripts/`             | Building the CV reader, the licence list and the map data                                            |
-| `tests/`               | Checks for the CV reader and the data, with made-up CVs and other documents in `tests/fixtures/`     |
+| Path                   | What it does                                                                                                          |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `src/data/report.ts`   | Every number from the report, with page numbers, and what it means in plain words                                     |
+| `src/data/places.json` | Countries, regions and industries                                                                                     |
+| `src/data/roadmaps.ts` | The roadmap.sh page for each job, and why it's the closest one for jobs without their own                             |
+| `src/data/opinions.ts` | What the US forecast and today's job ads say. `hiring.json` is written by `npm run hiring`, once a week               |
+| `src/data/tasks.ts`    | The eight main tasks of each job in plain words. `tasks.json` is written by `npm run tasks`                           |
+| `src/state.ts`         | What the visitor has chosen, and where they are on the page                                                           |
+| `src/world/stage.ts`   | Camera, light, touch, and drawing less on slow machines                                                               |
+| `src/world/crowd.ts`   | How the people move                                                                                                   |
+| `src/world/people.ts`  | What the people look like                                                                                             |
+| `src/world/scenes.ts`  | What the crowd does in each scene. `agree.ts`, `tasks.ts` and `move.ts` have one scene each, and `globe.ts` the globe |
+| `src/world/all.ts`     | The order of the scenes                                                                                               |
+| `src/ui/panels.tsx`    | The words and controls for each scene. `agree.tsx`, `tasks.tsx` and `move.tsx` go with the scenes of the same name    |
+| `src/ui/kit.tsx`       | Shared pieces: speech bubbles, headlines, and pins that follow a point in 3D                                          |
+| `src/ui/share.tsx`     | The window for sharing a result. `picture.ts` draws the picture, using `Stage.photo()` for the crowd                  |
+| `src/cv/`              | Reading a CV, see below                                                                                               |
+| `scripts/`             | Building the CV reader, the licence list and the map data                                                             |
+| `tests/`               | Checks for the CV reader and the data, with made-up CVs and other documents in `tests/fixtures/`                      |
 
 ## Reading a CV
 
@@ -36,6 +38,12 @@ Everything runs in the visitor's browser, in a worker beside the page so the cro
 Only what was found is remembered, not the CV's words, and only in the browser's local storage. The headers in `vercel.json` let the page talk to nothing but its own address, so a browser would block a CV from being sent anywhere.
 
 It works best with CVs in English. Scans, photos, locked PDFs and old `.doc` files can't be read, and the page says so.
+
+## The other sources
+
+`npm run hiring` fetches the job ads of six countries and keeps two numbers for each kind of work: now, and a year ago. A workflow runs it every Friday, checks the site and saves the result, which puts it live.
+
+`npm run tasks` takes the eight tasks that people in a job rate as most important, and looks up whether the Anthropic Economic Index saw any use for them. Anthropic only counts a task when there is enough work-related use, so "no robot" means "not seen much", not "impossible". Tasks too new for that index to know are left out. Run it by hand when either source has a new release. A test fails until every new task has its plain words.
 
 ## Slow machines
 

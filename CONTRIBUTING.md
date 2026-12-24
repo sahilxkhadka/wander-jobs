@@ -11,6 +11,7 @@ npm install
 npm run dev      # the site, updating as you type
 npm run check    # formatting, code mistakes, types and tests. The same thing GitHub runs
 npm run format   # fixes the formatting for you
+npm run hiring   # fetches today's job ad figures. GitHub does this once a week
 npm run people   # what each made-up person would be told about their CV
 ```
 
@@ -24,7 +25,9 @@ npm run people   # what each made-up person would be told about their CV
 
 **Fix a CV that was read wrong.** Add a made-up CV with the same problem to `tests/fixtures/people.txt`, watch `npm test` fail, then fix it in `src/cv/`. If another kind of document was taken for a CV, add one like it to `tests/fixtures/not-cvs.txt`.
 
-**Make a sentence clearer.** The words are in `src/ui/panels.tsx`, `src/ui/move.tsx` and `src/data/report.ts`.
+**Say a task better.** The eight tasks of each job are in `src/data/tasks.ts`, a short name and a sentence each. Keep the meaning of the original, which `npm run tasks` prints.
+
+**Make a sentence clearer.** The words are in `src/ui/` and `src/data/report.ts`.
 
 ## Good places to start
 

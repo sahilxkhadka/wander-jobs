@@ -1,0 +1,32 @@
+name: Hiring numbers
+
+# Indeed refreshes its figures every week. This brings the new ones in, checks the site and saves them.
+on:
+  schedule:
+    - cron: "40 6 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hiring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run hiring
+      - run: npm run check
+      - run: npm run build
+      - name: Save the new numbers
+        run: |
+          git diff --quiet src/data/hiring.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update hiring numbers" src/data/hiring.json
+          git push

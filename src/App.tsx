@@ -7,8 +7,10 @@ import { get, hush, job, live, put, say, useStore } from "./state"
 import { SCENES } from "./world/all"
 import { agentJob } from "./world/scenes"
 import { above, an, Bubble, goTo, gsap, Pin, ScrollTrigger, setJump, stage, useGSAP } from "./ui/kit"
+import { Agree } from "./ui/agree"
 import { Move, useDrop } from "./ui/move"
 import { Star } from "./ui/share"
+import { Duties } from "./ui/tasks"
 import { Ask, Employers, FindJob, Laptop, LineUp, Next, Night, Start, World, Years } from "./ui/panels"
 
 const STOPS: [string, string][] = [
@@ -16,9 +18,11 @@ const STOPS: [string, string][] = [
   ["job", "Your job"],
   ["years", "To 2032"],
   ["ask", "Ask around"],
+  ["agree", "Second opinion"],
   ["line", "Line-up"],
   ["employers", "Employers"],
   ["laptop", "Your laptop"],
+  ["tasks", "Your tasks"],
   ["night", "Night shift"],
   ["world", "The world"],
   ["move", "Next move"],
@@ -120,9 +124,11 @@ export default function App() {
         <FindJob />
         <Years />
         <Ask />
+        <Agree />
         <LineUp />
         <Employers />
         <Laptop />
+        <Duties />
         <Night />
         <World />
         <Move />
@@ -259,6 +265,11 @@ const Walker = () => (
   </svg>
 )
 
+const A = ({ href, children }: { href: string; children: string }) => (
+  <a className="font-semibold underline underline-offset-4" href={href} target="_blank" rel="noopener noreferrer">
+    {children}
+  </a>
+)
 function Notes() {
   return (
     <Dialog>
@@ -272,12 +283,33 @@ function Notes() {
           How far to trust this
         </DialogTitle>
         <DialogDescription className="text-[1rem] text-ink">
-          These are what over 1,500 employers expect, not a forecast. They have 500 or more staff each, so startups are
+          The report asked over 1,500 employers what they expect. They have 500 or more staff each, so startups are
           missing. Fast growth can still mean few jobs, because specialist jobs start small.
         </DialogDescription>
         <p>
           The job counts were measured from a chart on page 24 that prints no numbers, so allow about one either way.
           Country numbers come from smaller groups of employers.
+        </p>
+        <p>
+          The second opinions are the{" "}
+          <A href="https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm">US Bureau of Labor Statistics</A>{" "}
+          forecast for 2025 to 2035 and job ads counted by{" "}
+          <A href="https://github.com/hiring-lab/job_postings_tracker">Indeed Hiring Lab</A> (CC BY 4.0), refreshed
+          every week. The three count different things in different places, so compare the direction, not the exact
+          number.
+        </p>
+        <p>
+          The eight tasks are the ones people in each job rate as most important, from the{" "}
+          <A href="https://www.onetcenter.org/database.html">O*NET 31.1 Database</A> by the U.S. Department of Labor,
+          Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license. O*NET® is a trademark of
+          USDOL/ETA. We put the tasks in our own words, and USDOL/ETA has not approved, endorsed, or tested these
+          modifications.
+        </p>
+        <p>
+          The robots come from the{" "}
+          <A href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Anthropic Economic Index</A> (CC BY), which
+          looks at what people used Claude for at work in August and November 2025. It covers one company’s AI. A task
+          without a robot wasn’t seen much, which doesn’t mean AI can’t do it.
         </p>
         <p>
           The advice in the speech bubbles and the five steps are this site’s own reading. The report gives no career
@@ -314,7 +346,7 @@ function Notes() {
           roadmap of their own there get the closest one.
         </p>
         <p>
-          Source: World Economic Forum,{" "}
+          Main source: World Economic Forum,{" "}
           <a
             className="font-semibold underline underline-offset-4"
             href="https://www.weforum.org/reports/the-future-of-jobs-report-2027/"
@@ -323,8 +355,8 @@ function Notes() {
           >
             Future of Jobs Report 2027
           </a>
-          . This is an independent summary and isn’t connected to the Forum. The country guess on the globe comes from
-          your browser’s clock and stays in your browser.
+          . This is an independent summary and isn’t connected to the Forum or any other source here. The country guess
+          on the globe comes from your browser’s clock and stays in your browser.
         </p>
         <p>The whole site is open source, so you can check all of this yourself, or make it better.</p>
         <Star className="justify-self-start" />

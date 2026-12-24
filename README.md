@@ -14,7 +14,7 @@
 
 </div>
 
-The World Economic Forum's Future of Jobs Report 2027 is 345 pages long, and most of it isn't about people who work in tech. Wander Jobs is the part that is. No charts and no dashboards: a crowd acts out every number, and **the one in yellow is you**.
+The World Economic Forum's Future of Jobs Report 2027 is 345 pages long, and most of it isn't about people who work in tech. Wander Jobs is the part that is, next to a US government forecast, today's job ads and what people already hand to AI. No charts and no dashboards: a crowd acts out every number, and **the one in yellow is you**.
 
 Then drop your CV. The crowd lines up by how long it would take you to learn each job, and every job comes with a five-step plan and a link to its roadmap on [roadmap.sh](https://roadmap.sh).
 
@@ -60,15 +60,25 @@ If the site helped you, a star helps other people find it.
 
 ## Where the numbers come from
 
-Every number is from the World Economic Forum's [Future of Jobs Report 2027](https://www.weforum.org/reports/the-future-of-jobs-report-2027/), with its page number next to it. The job counts were measured from a chart on page 24 that prints no numbers, so allow about one either way. The matches, the months of learning and the plans are this project's own estimates, not the report's.
+Most numbers are from the World Economic Forum's [Future of Jobs Report 2027](https://www.weforum.org/reports/the-future-of-jobs-report-2027/), with the page number next to them. The job counts were measured from a chart on page 24 that prints no numbers, so allow about one either way. The matches, the months of learning and the plans are this project's own estimates, not the report's.
 
-This is an independent project. It isn't connected to the World Economic Forum or to roadmap.sh.
+Two scenes put other sources next to the report:
+
+- **Does everyone agree?** The US forecast is from the Bureau of Labor Statistics, [Employment Projections 2025 to 2035](https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm). Job ads are from the [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker) and refresh themselves every week. 100 is February 2020.
+- **What does AI already do?** The eight main tasks of each job are from the [O\*NET 31.1 Database](https://www.onetcenter.org/database.html), in our own words. Which of them people hand to an AI is from the [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex). That covers one product, Claude, in August and November 2025, so the real number can be higher.
+
+Both US sources use their own list of jobs. Where a job isn't on it, the site uses the closest one and says so.
+
+This is an independent project. It isn't connected to the World Economic Forum, roadmap.sh or any of the sources above.
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE): use it, change it and share it. Three things in here have their own terms:
+The code is under the [MIT licence](LICENSE): use it, change it and share it. Some things in here have their own terms:
 
 - The report belongs to the World Economic Forum. Only its figures are used here, in our own words.
+- The job ad figures in `src/data/hiring.json` are by Indeed Hiring Lab, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- This project includes information from the O\*NET 31.1 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. O\*NET® is a trademark of USDOL/ETA. The tasks were shortened and put in other words. USDOL/ETA has not approved, endorsed, or tested these modifications.
+- The Anthropic Economic Index is by Anthropic, under CC BY.
 - The country names and regions in `src/data/geo.json` come from [world-countries](https://github.com/mledoze/countries), under the ODbL.
 - GSAP is free to use, under [its own licence](https://gsap.com/standard-license).
 

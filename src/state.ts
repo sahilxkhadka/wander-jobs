@@ -41,6 +41,9 @@ export type State = {
   lights: boolean
   shrinking: boolean
   place: string
+  voice: number // whose forecast is explaining itself, -1 for nobody
+  duty: number // which of your eight tasks is open, -1 for none
+  adsIn: string // where the job ads are counted
   country: number
   done: string[]
   end: boolean
@@ -78,6 +81,9 @@ export const useStore = create<State>(() => ({
   lights: false,
   shrinking: known && jobOf(job0).net < 0,
   place: "",
+  voice: -1,
+  duty: -1,
+  adsIn: "US",
   country: 0,
   done: load<string[]>("steps", []),
   end: false,

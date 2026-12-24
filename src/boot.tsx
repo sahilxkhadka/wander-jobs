@@ -2,12 +2,14 @@ import { createRoot } from "react-dom/client"
 import App from "./App"
 import { calm, get, put, useStore } from "./state"
 import { JOBS } from "./data/report"
+import { homeAds } from "./world/agree"
 import { SCENES } from "./world/all"
 import { confetti, drawMap } from "./world/scenes"
 import { Stage } from "./world/stage"
 import { setStage } from "./ui/kit"
 
 export function boot() {
+  put({ adsIn: homeAds() })
   let stage: Stage | null = null
   try {
     stage = new Stage(document.getElementById("stage") as HTMLCanvasElement)

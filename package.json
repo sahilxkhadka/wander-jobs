@@ -35,8 +35,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "people": "node scripts/check-cv.mjs",
-    "hiring": "node scripts/hiring.mjs",
-    "tasks": "node scripts/tasks.mjs",
+    "hiring": "node scripts/hiring.mjs && prettier --write src/data/hiring.json",
+    "tasks": "node scripts/tasks.mjs && prettier --write src/data/tasks.json",
     "links": "node scripts/check-links.mjs"
   },
   "engines": {

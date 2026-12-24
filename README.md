@@ -67,7 +67,7 @@ Two scenes put other sources next to the report:
 - **Does everyone agree?** The US forecast is from the Bureau of Labor Statistics, [Employment Projections 2025 to 2035](https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm). Job ads are from the [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker) and refresh themselves every week. 100 is February 2020.
 - **What does AI already do?** The eight main tasks of each job are from the [O\*NET 31.1 Database](https://www.onetcenter.org/database.html), in our own words. Which of them people hand to an AI is from the [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex). That covers one product, Claude, in August and November 2025, so the real number can be higher.
 
-Both US sources use their own list of jobs. Where a job isn't on it, the site uses the closest one and says so.
+Both US sources use their own list of jobs. Where a job isn't on it, or has no AI figures, the site uses the closest one and says so.
 
 This is an independent project. It isn't connected to the World Economic Forum, roadmap.sh or any of the sources above.
 

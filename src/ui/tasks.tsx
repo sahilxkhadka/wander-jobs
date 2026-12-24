@@ -43,7 +43,7 @@ export function Duties() {
                 ) : (
                   <>
                     A robot means people were already giving that task to Claude in late 2025. Other AIs aren’t counted.{" "}
-                    {near && `The US has no task list for ${an(j.one)}, so this is the one for ${who}. `}
+                    {near && `These are the tasks of ${who}, the closest we have to ${an(j.one)}. `}
                     Tap a desk.
                   </>
                 )}

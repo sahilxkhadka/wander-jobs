@@ -208,7 +208,8 @@ const WORDS: Record<string, Words> = {
   },
 }
 
-// Which job on the US list stands for ours. A third value means it has no such job, and this is the closest one.
+// Which job on the US list stands for ours. A third value means this is only the closest one:
+// the list has no such job, or the AI figures say nothing about it.
 const DEV = ["15-1252.00", "a software developer"]
 const LIST: Record<string, string[]> = {
   ai: ["15-1221.00", "a computer research scientist", "near"],

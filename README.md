@@ -18,7 +18,7 @@ The World Economic Forum's Future of Jobs Report 2027 is 345 pages long, and mos
 
 Drop your CV and you get up to three jobs you could do next, each with a five-step plan and a link to its roadmap on [roadmap.sh](https://roadmap.sh). Behind them the whole crowd lines up by how long it would take you to learn each job. No CV at hand? Pick your job and it works from that.
 
-**Your CV never leaves your browser.** There is no server, no account, no tracking and no AI service behind it, so it's free to use and free to run.
+**Your CV is read in your browser, and nothing is sent unless you say yes.** There is no account and no tracking. If you ask for a closer look, you see the exact text first, without your name and contact details, and an open AI model reads it once.
 
 |                                                                                         |                                                                                                    |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -36,7 +36,7 @@ npm install
 npm run dev
 ```
 
-There is nothing else to set up: no keys, no database, no `.env` file.
+There is nothing else to set up: no keys, no database, no `.env` file. The closer look at a CV is the one extra that needs a free account, see [how it works](docs/HOW-IT-WORKS.md#a-closer-look).
 
 ## Put your own copy online
 
@@ -50,7 +50,7 @@ You don't need to know 3D to help. Some of the most useful changes are a single 
 
 - Something broken, or a CV read wrong? [Open an issue](https://github.com/sahilxkhadka/wander-jobs/issues/new/choose).
 - A question or a rough idea? [Start a discussion](https://github.com/sahilxkhadka/wander-jobs/discussions).
-- Curious how a CV gets read without a server, or how the crowd runs on a slow laptop? Read [how it works](docs/HOW-IT-WORKS.md).
+- Curious how a CV gets read inside the browser, or how the crowd runs on a slow laptop? Read [how it works](docs/HOW-IT-WORKS.md).
 
 If the site helped you, a star helps other people find it.
 

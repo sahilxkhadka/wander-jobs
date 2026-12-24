@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { RippleButton } from "@/components/magicui/ripple-button"
 import { cn } from "@/lib/utils"
+import { able, both, carefully, type No } from "../cv/careful"
 import { readCv, warm } from "../cv/client"
 import type { Why } from "../cv/files"
 import type { Like } from "../cv/kind"
 import { MADE_OF, SHOWN } from "../cv/know"
-import { span } from "../cv/match"
+import { KNOWN, span } from "../cv/match"
 import { inside } from "../cv/words"
 import { ability, bestLine, fromCv, fromGuess, jobAt, movesOf, road, short, stickersOf, type Me } from "../cv/me"
 import { jobOf } from "../data/report"
@@ -85,7 +86,7 @@ async function take(from: File | string, find = false, sure = false) {
   nameSheet(typeof from === "string" ? "Your CV" : from.name.replace(/\.\w+$/, ""))
   goTo(find ? "job" : "move")
   last = from
-  put({ busy: "read", fail: "", odd: null, to: "", stone: "" })
+  put({ busy: "read", fail: "", note: "", odd: null, to: "", stone: "" })
   fx.pop()
   const r = await readCv(from, sure)
   await wait(Math.max(0, (calm ? 0 : 1700) - (performance.now() - t)))
@@ -105,6 +106,35 @@ async function take(from: File | string, find = false, sure = false) {
   }
   settle(fromCv(r.done), find)
 }
+// The careful reading. Only runs when the visitor pressed yes, with the text they saw.
+const NO: Record<No, string> = {
+  full: "The careful reader is full for today, so this is still the quick reading.",
+  often: "You’ve had a few careful readings already. Try again in an hour.",
+  down: "The careful reader didn’t answer, so this is still the quick reading.",
+}
+async function closer(text: string) {
+  const me = get().cv
+  if (!me || me.guess) return
+  const mine = ++turn
+  put({ busy: "ask", note: "", to: "", stone: "" })
+  fx.pop()
+  const r = await carefully(text)
+  if (mine !== turn) return
+  if ("fail" in r) {
+    put({ busy: "", note: NO[r.fail] })
+    standIn(stage())
+    return fx.no()
+  }
+  const have = both(me.have, r.found, me.id)
+  const more = Object.keys(have).filter((k) => have[k].s >= KNOWN && (me.have[k]?.s ?? 0) < KNOWN).length
+  settle({ ...me, have, close: more, send: undefined })
+}
+const stay = () => {
+  turn++
+  put({ busy: "" })
+  standIn(stage())
+  fx.click()
+}
 function settle(me: Me, find = false) {
   if (!me.guess) {
     const { stuck, cv } = get()
@@ -116,6 +146,7 @@ function settle(me: Me, find = false) {
     cv: me,
     busy: "",
     fail: "",
+    note: "",
     odd: null,
     was: null,
     to: "",
@@ -158,6 +189,7 @@ const forget = () => {
     goal: "",
     done: [],
     fail: "",
+    note: "",
     odd: null,
     was: null,
     stuck: stuck.filter((k) => !cv?.added.includes(k)),
@@ -267,11 +299,14 @@ const quiet = "font-semibold underline decoration-2 underline-offset-4 hover:tex
 const P = new THREE.Vector3()
 
 export function Move() {
-  const { act, cv, busy, fail, odd, was, to, stone, leg, flat, picked } = useStore()
+  const { act, cv, busy, fail, note, odd, was, to, stone, leg, flat, picked } = useStore()
   const mob = useMob()
   const slim = useLow() || mob
   const [write, setWrite] = useState(false)
   const [peek, setPeek] = useState("")
+  const [can, setCan] = useState(false)
+  const [show, setShow] = useState(false)
+  const send = useRef<HTMLTextAreaElement>(null)
   const text = useRef<HTMLTextAreaElement>(null)
   const m = cv && !busy ? movesOf(cv) : null
   const fit = m && to ? m.by[to] : null
@@ -321,6 +356,10 @@ export function Move() {
       if (s && s.crowd.you !== i) s.crowd.be(i)
     }
   }, [act])
+  const own = !!cv?.send
+  useEffect(() => {
+    if (own) void able().then(setCan)
+  }, [own])
   useEffect(() => {
     ScrollTrigger.refresh()
   }, [!cv && !picked])
@@ -432,6 +471,17 @@ export function Move() {
                       )
                     })}
                   </ul>
+                  {(note || cv!.close !== undefined) && (
+                    <p
+                      role="status"
+                      className="mt-1.5 max-w-[44ch] text-[.9375rem] leading-snug font-bold text-you sm:mt-3 sm:text-[1rem] short:mt-1 short:max-w-[19.5rem] short:text-[.8125rem]"
+                    >
+                      {note ||
+                        (cv!.close
+                          ? `Read twice. The second look found ${cv!.close} more thing${cv!.close === 1 ? "" : "s"} you can do.`
+                          : "Read twice. The second look found nothing new.")}
+                    </p>
+                  )}
                   <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[.9375rem] sm:mt-4 sm:text-[1rem] short:mt-1.5">
                     {cv!.guess ? (
                       <Button
@@ -441,9 +491,22 @@ export function Move() {
                         Use my CV instead
                       </Button>
                     ) : (
-                      <button className={quiet} onClick={choose}>
-                        Use another CV
-                      </button>
+                      <>
+                        {can && cv!.send && !note && (
+                          <Button
+                            onClick={() => {
+                              setShow(true)
+                              fx.click()
+                            }}
+                            className="h-11 rounded-full bg-white px-5 text-[1rem] font-bold text-ink hover:bg-you short:h-9 short:px-4 short:text-[.9375rem]"
+                          >
+                            Read it more carefully
+                          </Button>
+                        )}
+                        <button className={quiet} onClick={choose}>
+                          Use another CV
+                        </button>
+                      </>
                     )}
                     <button
                       className={quiet}
@@ -457,6 +520,18 @@ export function Move() {
                     </button>
                   </p>
                 </Rise>
+              </>
+            ) : busy === "ask" ? (
+              <>
+                <Title on={on} key="ask">
+                  Reading it again, slowly
+                </Title>
+                <div className="mt-2 max-w-[34ch] sm:mt-5 sm:text-[1.25rem]">
+                  <p>An AI model is going through it line by line. This can take half a minute.</p>
+                  <button className={cn(quiet, "mt-3 text-[1rem]")} onClick={stay}>
+                    Skip it
+                  </button>
+                </div>
               </>
             ) : busy === "read" ? (
               <>
@@ -543,7 +618,7 @@ export function Move() {
                     {was ? "Back to the jobs from before" : "No CV here? Go by my job"}
                   </button>
                   <Src className="mt-2.5 max-w-[42ch] sm:mt-4 short:hidden">
-                    It’s read in your browser and never sent anywhere. It’s free, with no AI account behind it.
+                    It’s read in your browser. Nothing is sent unless you say yes, and it’s free.
                   </Src>
                 </Rise>
               </>
@@ -665,13 +740,69 @@ export function Move() {
                 ))}
             </div>
           )}
+          <Dialog open={show} onOpenChange={setShow}>
+            <DialogContent
+              onOpenAutoFocus={(e) => {
+                // Not the text, because that would open the keyboard on a phone.
+                e.preventDefault()
+                ;(e.currentTarget as HTMLElement).focus()
+              }}
+              className="outline-none max-h-[94svh] gap-3 overflow-y-auto rounded-[.5rem] border-0 p-5 text-[1rem] leading-snug sm:max-w-[40rem] sm:p-8 short:gap-2 short:p-5"
+            >
+              <DialogTitle className="pr-6 text-[1.75rem] leading-none font-extrabold" style={{ fontStretch: "118%" }}>
+                Send this for a closer look?
+              </DialogTitle>
+              <DialogDescription className="text-[1rem] text-ink">
+                An AI model on Cloudflare’s servers can spot skills you described in your own words. I took out the name
+                and contact details I could find. Check it, and delete anything you’d rather keep.
+              </DialogDescription>
+              <textarea
+                ref={send}
+                rows={9}
+                defaultValue={cv?.send}
+                aria-label="The text that would be sent"
+                className="max-h-[38svh] w-full resize-none rounded-lg border-2 border-ink/20 p-4 text-[.9375rem] leading-snug outline-none focus:border-ink short:max-h-[30svh] short:p-3"
+              />
+              <p className="text-[.9375rem]">
+                It’s read once. Cloudflare says it{" "}
+                <a
+                  className="font-semibold underline underline-offset-4"
+                  href="https://developers.cloudflare.com/workers-ai/platform/privacy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  doesn’t keep it or train AI on it
+                </a>
+                .
+              </p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Button
+                  onClick={() => {
+                    const t = send.current!.value.trim()
+                    if (t.length < 30) return send.current!.focus()
+                    setShow(false)
+                    void closer(t)
+                  }}
+                  className={cn(pill, "max-sm:h-12 short:h-11")}
+                >
+                  Yes, send it
+                </Button>
+                <button
+                  className="font-semibold underline decoration-2 underline-offset-4"
+                  onClick={() => setShow(false)}
+                >
+                  No, keep it here
+                </button>
+              </div>
+            </DialogContent>
+          </Dialog>
           <Dialog open={write} onOpenChange={setWrite}>
             <DialogContent className="gap-3 rounded-[.5rem] border-0 p-6 text-[1rem] sm:max-w-[38rem] sm:p-8">
               <DialogTitle className="text-[1.75rem] leading-none font-extrabold" style={{ fontStretch: "118%" }}>
                 Paste your CV
               </DialogTitle>
               <DialogDescription className="text-[1rem] text-ink">
-                Or just write a few lines about what you’ve done. It stays in your browser.
+                Or just write a few lines about what you’ve done. It’s read right here in your browser.
               </DialogDescription>
               <textarea
                 ref={text}

@@ -54,8 +54,9 @@ export type State = {
   // odd: the last file didn't look like a CV. was: the CV that was here before it.
   // Your next move: what the CV said, what the page is doing with it, whose way you are looking at, which stone is open, the move being planned, and how far you have walked.
   cv: Me | null
-  busy: "" | "drag" | "read"
+  busy: "" | "drag" | "read" | "ask"
   fail: string
+  note: string // why the careful reading didn't happen
   odd: { like: Like; maybe: boolean } | null
   was: Me | null
   to: string
@@ -95,6 +96,7 @@ export const useStore = create<State>(() => ({
   cv: cv0?.have ? { ...cv0, lines: [], added: cv0.added ?? [] } : null,
   busy: "",
   fail: "",
+  note: "",
   odd: null,
   was: null,
   to: "",
@@ -115,6 +117,7 @@ export const put = (s: Partial<State>) => {
       save("cv", {
         ...s.cv,
         lines: [],
+        send: undefined,
         have: Object.fromEntries(Object.entries(s.cv.have).map(([k, v]) => [k, { s: v.s, line: "", hit: "" }])),
       })
     } else {

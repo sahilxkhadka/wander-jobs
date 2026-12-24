@@ -13,6 +13,8 @@ export type Me = {
   guess: boolean
   english: boolean
   added: string[]
+  send?: string // the CV without names and contact details, only until the page closes
+  close?: number // how many abilities the careful reading added, once it is done
 } // added: the laptop stickers the CV put on
 export const ability = Object.fromEntries(ABILITIES.map((a) => [a.id, a])) as Record<string, (typeof ABILITIES)[number]>
 
@@ -25,6 +27,7 @@ export const fromCv = (r: Reading): Me => ({
   guess: false,
   english: r.english,
   added: [],
+  send: r.send,
 })
 // Which abilities each of the report's skills hints at, for the laptop stickers and for people without a CV at hand.
 const HINTS: Record<string, string> = {

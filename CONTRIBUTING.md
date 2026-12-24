@@ -40,7 +40,7 @@ npm run people   # what each made-up person would be told about their CV
 
 ## What we care about
 
-- **A CV never leaves the browser.** Nothing may send it, log it or add tracking. This one isn't up for debate.
+- **Nothing from a CV leaves the browser without a yes.** The visitor sees the exact text first. Nothing may log it, keep it or add tracking. This one isn't up for debate.
 - **No real CVs in the repository**, in issues or in tests. Make people up, and use example.com for their addresses.
 - **Say numbers as people.** "10 of the 100 go away and 18 new ones open", not "a net growth rate of 8%". Short sentences, no report language.
 - **Show where a number comes from.** Figures from the report get a page number. Our own estimates say they are ours. Don't copy sentences from the report.

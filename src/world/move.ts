@@ -83,6 +83,7 @@ const ring = [false, true].map((mob) => {
   return out
 })
 
+const reads = (busy: string) => busy === "read" || busy === "ask"
 /* The sheet you hold up. Blank while it waits, full of words once it's yours. */
 const PW = 3.2
 const PH = 4.2
@@ -427,7 +428,7 @@ export const MOVE: Scene = {
     const spot = ring[+s.mob][seat - 1]
     if (!spot) return exit(a, s)
     // They press in while they read, and reach up when a file is on its way.
-    const k = busy === "read" ? 0.9 : 1
+    const k = reads(busy) ? 0.9 : 1
     const y = s.crowd.all[s.crowd.you]
     a.tx = spot[0] * k + (a.seed - 0.5) * 0.4
     a.tz = FRONT + spot[1] * k
@@ -529,20 +530,19 @@ export const MOVE: Scene = {
     const cut = open ? 1 - clamp((t - leaves(0)) / (leaves(CUT) - leaves(0)), 0, 1) : 1
     const held = here && !to && (!open || cut > 0)
     size = held && open ? 1 : damp(size, held ? (busy === "drag" ? 1.1 : 1) : 0, 9, dt)
-    ;(paper.material as THREE.ShaderMaterial).uniforms.uMap.value = pages[+(busy === "read" || open || no < 1.5)].tex
+    ;(paper.material as THREE.ShaderMaterial).uniforms.uMap.value = pages[+(reads(busy) || open || no < 1.5)].tex
     const k = size * on * (no < 1.9 ? Math.min(1, Math.abs(no - 1.5) / 0.2) : 1)
-    const wob =
-      busy === "read"
-        ? Math.sin(s.time * 15) * 0.02
-        : no < 1.5
-          ? Math.sin(no * 17) * 0.13 * (1 - no / 1.5)
-          : Math.sin(s.time * 1.6) * 0.025
+    const wob = reads(busy)
+      ? Math.sin(s.time * 15) * 0.02
+      : no < 1.5
+        ? Math.sin(no * 17) * 0.13 * (1 - no / 1.5)
+        : Math.sin(s.time * 1.6) * 0.025
     const toss = busy === "drag" ? Math.sin(s.time * 9) * 0.04 : 0
     paper.position.set(you.x, you.y + HANDS, you.z + 0.12)
     paper.rotation.set(-0.14, 0, wob + toss)
     paper.scale.set(Math.max(1e-4, k), Math.max(1e-4, k * cut), Math.max(1e-4, k))
     paper.visible = k * cut > 0.01
-    const reading = busy === "read" || (open && t < 2)
+    const reading = reads(busy) || (open && t < 2)
     read = reading ? read + dt : 0
     ink.visible = reading
     MARKS.forEach((l, i) => {

@@ -24,12 +24,13 @@ The path is short on purpose. Six stops are about the visitor: start, your job, 
 | `src/ui/kit.tsx`       | Shared pieces: speech bubbles, headlines, and pins that follow a point in 3D                                          |
 | `src/ui/share.tsx`     | The window for sharing a result. `picture.ts` draws the picture, using `Stage.photo()` for the crowd                  |
 | `src/cv/`              | Reading a CV, see below                                                                                               |
+| `api/`, `server/`      | The closer look at a CV, the only part that runs on a server                                                          |
 | `scripts/`             | Building the CV reader, the licence list and the map data                                                             |
 | `tests/`               | Checks for the CV reader and the data, with made-up CVs and other documents in `tests/fixtures/`                      |
 
 ## Reading a CV
 
-Everything runs in the visitor's browser, in a worker beside the page so the crowd keeps moving.
+This all runs in the visitor's browser, in a worker beside the page so the crowd keeps moving.
 
 1. **Get the text.** `files.ts` and `pdf.ts` read PDF, Word, OpenDocument, RTF and plain text.
 2. **Is it a CV?** `kind.ts` answers "cv", "maybe" (the visitor is asked) or "no", and says what the file looks like instead. Its weights were fitted on 1,800 real CVs and 2,900 other documents from public collections, none of which are in this repository. On 5,500 more that it had not seen, none of the 3,422 other documents got through and 2,092 of the 2,099 CVs did.
@@ -38,9 +39,30 @@ Everything runs in the visitor's browser, in a worker beside the page so the cro
 
 `know.ts` is the hand-written heart of it: 70 abilities, what each of the 28 jobs is made of, how long an ability takes to learn, a first thing to do for each, and the words that prove it. **To change the advice, change that file.** Then run `npm run people` to see what each made-up person would be told.
 
-Only what was found is remembered, not the CV's words, and only in the browser's local storage. The headers in `vercel.json` let the page talk to nothing but its own address, so a browser would block a CV from being sent anywhere.
+Only what was found is remembered, not the CV's words, and only in the browser's local storage. The headers in `vercel.json` let the page talk to nothing but its own address, so a browser would block a CV from being sent anywhere else.
 
 It works best with CVs in English. Scans, photos, locked PDFs and old `.doc` files can't be read, and the page says so.
+
+## A closer look
+
+The reader in the browser knows words and short phrases. "Got the supplier down by 12%" is easy for a person and hard for it. So a visitor can ask for a second reading by a language model, and only then does any text leave the browser.
+
+1. `src/cv/hide.ts` takes out the name, contact details and personal details it can spot. The visitor sees the rest, can change it, and says yes or no.
+2. `api/read.js` passes it to an open model on [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/). It stores and logs nothing, and allows five readings an hour per visitor.
+3. The model picks from the 70 abilities and has to copy a few words from the line that proves each one. `server/ask.js` drops every answer whose words aren't really in the CV.
+4. `src/cv/careful.ts` adds this to what the browser found. Which jobs fit is still worked out by `match.ts`, so the model can't invent a career.
+
+When the free allowance for the day is used up, or anything goes wrong, the first reading stays.
+
+It is off until these are set, on Vercel under Settings, Environment Variables:
+
+| Name                    | What it is                                                                  |
+| ----------------------- | --------------------------------------------------------------------------- |
+| `CLOUDFLARE_ACCOUNT_ID` | The account ID, on the Workers AI page under "Use REST API"                 |
+| `CLOUDFLARE_API_TOKEN`  | A Workers AI token, made on the same page                                   |
+| `CV_MODEL`              | Optional: another model. The first of `MODELS` in `server/ask.js` otherwise |
+
+`npm run exam` measures how many abilities a reader finds in 20 made-up CVs, and how many it gets wrong. `npm run exam -- --ask` runs the language models as well, with the same two settings.
 
 ## The other sources
 

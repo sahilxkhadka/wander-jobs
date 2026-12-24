@@ -15,12 +15,13 @@ export type Reading = {
   have: Record<string, Proof>
   lines: string[]
   english: boolean
+  send?: string // what may be sent for a careful reading, after a yes. Filled in by worker.ts
 }
 type Line = { t: string; part: Part; from: number; to: number; list: boolean }
 type Part = "top" | "work" | "study" | "skills" | "other"
 
 /* Lines */
-const HEAD: [Part, RegExp][] = [
+export const HEAD: [Part, RegExp][] = [
   [
     "work",
     /^(work|professional|employment|relevant|industry|career|job|internship|teaching|research|volunteer(ing)?|project|personal|academic|key|selected|side|freelance)?\s*(and |& )?(experiences?|employment( history| record)?|work history|career history|history|projects?( experience| details| work)?|internships?|volunteer(ing)?( experience| work)?|achievements?|accomplishments|responsibilities)$/,
@@ -170,6 +171,8 @@ const titles = () =>
     .sort((a, b) => b.w.length - a.w.length)
     .map(({ w, id }) => ({ id, re: new RegExp(`(?<![a-z])${esc(w).replace(/ |-/g, "[ -]?")}(?![a-z])`, "i") }))
     .concat(LOOSE.map(([w, id]) => ({ id, re: new RegExp(`(?<![\\w.])(?:${w})(?![a-z])`, "i") }))))
+/** Whether a line names a job. */
+export const titled = (t: string) => titles().some((n) => n.re.test(t))
 const LEVEL = /\b(senior|sr\.?|junior|jr\.?|lead|principal|staff|chief|head|associate|assistant|trainee|intern)\s*$/i
 const NOT =
   /\b(for|with|to|by|of|and|the|a|an|our|other|reporting|managed|supervis\w+|under|from|helped|support\w*|team|become|as well as)\s*$/i

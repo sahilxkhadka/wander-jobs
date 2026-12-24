@@ -1,0 +1,137 @@
+=== cafe | - | lead,plan,vendor,serve,money | teach,excel,change,strat,dq
+Nisha Karki
+Cafe manager
+Work
+Cafe Manager, Corner Beans, 2018 - present
+Run a team of nine and write the rota every week
+Got the coffee supplier down by 12% and changed who delivers our milk
+Do the books on Sundays and send the accountant a clean sheet
+Turned angry guests into regulars, reviews went from 3.9 to 4.7
+=== shopfloor | - | script,excel,dq | sql,change,teach
+Stock assistant
+Hardware store, 2020 - now
+Nobody had time to retype delivery notes, so I recorded steps in the sheet that do it in one click
+Found 340 products listed twice and wrote down how to name new ones
+Showed the late shift how to use it
+=== quietdev | swe | code,api,sql,test | autotest,watch,arch,fix,git,pay
+Omar Haddad
+Software Engineer
+Experience
+Software Engineer, Tidewater, 2019 - Present
+Took over the ordering service, written in Go, that the shop and the phone app both call
+Every bug I fix gets a check that runs before the next change goes in
+Halved the time of the slowest query by changing how orders are stored
+Take turns answering the pager at night
+=== nokube | web | web,react | git,ui,access
+Lina Petrova
+Frontend Developer
+Frontend Developer, Studio Oak, 2021 - Present
+Turn drawings from our designers into pages in Vue and plain CSS
+Made the checkout usable with a keyboard and a screen reader
+The backend team runs everything on Kubernetes and Java, I only call their endpoints
+Would like to learn machine learning
+=== clinic | - | dq,serve,plan | office,change,teach,risk,write
+Receptionist
+Green Lane Clinic, 2016 - 2024
+Kept 6,000 patient files correct and merged the doubles
+Calmed people in the waiting room and on the phone
+Juggled the calendars of five doctors
+Was the first to try the new booking system and helped the others over to it
+=== helper | ict | fix,serve,office | net,teach,write,itsm
+Daniel Osei
+IT helper at a school
+2020 to today
+When a projector, printer or laptop stops working, they call me
+Set up accounts for new pupils and take them away when they leave
+Put wireless points in the gym so 200 phones can connect at once
+A one page guide on the staff room wall now answers the usual ten questions
+=== growth | - | metrics,write | stats,visual,web,stake,research
+Growth at a language app
+2020 - 2024
+Tried two versions of the sign-up page on 40,000 visitors and kept the one that won
+Wrote the weekly letter that 90,000 people open
+Watched where people drop out between the first visit and paying
+=== bank | da | sql,python,stats,viz | stake,ml,excel,dq,pay,risk
+Grace Lim
+Data Analyst
+Data Analyst, Straits Bank, 2020 - Present
+Pull millions of card payments with SQL and clean them in pandas
+Worked out which customers are about to leave and how sure we can be about it
+One page with four charts that the branch heads open every Monday
+=== plumber | - | serve | fix,money,plan,vendor,elec,ctrl,teach
+Plumber
+Self-employed, 2012 - now
+Boilers, bathrooms and burst pipes
+Quote the price, turn up on time and explain what went wrong
+Taught two apprentices
+=== lab | - | sci,stats,write | python,lead,dq,maths,teach,viz
+Dr Elif Kaya
+Biologist
+University lab, 2016 - 2024
+Planned and ran trials on 300 plants, with a control group for each
+Worked out in R whether the differences were more than luck
+Four papers, two as first author
+Looked after two master students
+=== opsy | ops | cloud,linux,cicd,watch,ctr | iac,script,git,fix
+Ravi Menon
+Platform engineer
+Platform Engineer, Kite, 2020 - Present
+Shipping used to take a Friday night, now anyone does it with one button before lunch
+All our services run as Docker images on AWS machines with Ubuntu
+A phone rings when a page gets slow, and I made it ring for the right things only
+=== paper | - | rpa,script,change | integrate,erp,stake,python,money
+Process specialist
+Freight company, 2019 - Present
+Built UiPath robots that open the mail, read the bill and book it
+Sat with six teams to find the boring parts of their week
+Two offices stopped printing forms altogether
+=== boss | dt | lead,strat,change,money | stake,vendor,plan,risk
+Director of Operations
+Housing association, 2014 - present
+40 people report to me through four managers
+Wrote the five year plan and defended it in front of the board
+Closed the paper archive and moved 11,000 tenants to an online service
+Answer for a budget of 6 million
+=== maker | iot | embed,elec,iot,code | net,cloud,test
+Embedded developer
+Farm sensors start-up, 2020 - Present
+Wrote the C that runs on a chip the size of a coin and sleeps for most of the day
+Drew the board it sits on and soldered the first twenty by hand
+It sends soil moisture over a long range radio to a gateway
+=== listener | ux | research,ui | stake,product,visual,access,write
+Hugo Blanc
+Designer
+Designer, TramApp, 2019 - Present
+Rode with 30 passengers and watched them buy tickets
+Drew three ways to show delays and let people try each on a phone
+The one we shipped cut wrong tickets by a third
+=== guard | info | detect,secure | net,write,risk,teach,watch,linux
+Security analyst
+Night team, 2021 - Present
+Read through the odd sign-ins and decide which ones wake somebody up
+Caught a stolen password being used from two countries at once
+Turned on a second step at login for 900 staff
+=== numbers | bi | viz,sql,stake | excel,dq,model,erp,metrics
+Reporting specialist
+Hotel group, 2018 - Present
+Every hotel used to count guests its own way, I got 45 managers to agree on one
+Tableau pages that refresh by themselves each night from SQL Server
+=== askai | ai | llm,python,aicheck,aiuse | code,api,mlops,write,test,ml
+Jun Park
+AI engineer
+AI Engineer, Helpdesk Co, 2023 - Present
+A helper that answers customers from our own 4,000 pages, and says so when it does not know
+Keep a list of 300 questions with known answers and run it before every change
+Written in Python, with Claude and an open model behind it
+=== farmer | - | money,plan,vendor | lead,script,iot,serve,ctrl
+Dairy farmer
+Family farm, 2005 - now
+120 cows, two workers and a loan paid off early
+Compare feed prices every month and sell to three dairies
+Plan the year around milk, calves and weather
+=== tables | dba | dba,sql | script,watch,linux,plan,risk
+Database administrator
+County office, 2011 - Present
+Got 14 years of land records back in two hours after a disk died
+Moved everything to a newer PostgreSQL over one weekend, nobody noticed
+Rewrote the reports that made the system crawl

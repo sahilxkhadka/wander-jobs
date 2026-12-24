@@ -2,6 +2,7 @@
 import { wake, type Brain, type Meanings } from "./brain"
 import { textOf, Unreadable, type Why } from "./files"
 import { kindOf, type Like } from "./kind"
+import { hide } from "./hide"
 import { understand, type Reading } from "./read"
 
 export type Ask = { base: string; file?: ArrayBuffer; text?: string; sure?: boolean } // sure: they told us it is a CV
@@ -58,7 +59,7 @@ async function run(ask: Ask, tell: (t: Tell) => void) {
     const m = await mind
     const r = understand(text.slice(0, 60000), m?.b ?? null, m?.usual)
     if (Object.keys(r.have).length < 2 && !r.title) throw new Unreadable("nothing")
-    tell({ done: r })
+    tell({ done: { ...r, send: hide(text) } })
   } catch (e) {
     tell({ fail: e instanceof Unreadable ? e.why : "odd" })
   }

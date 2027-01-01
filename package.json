@@ -49,7 +49,7 @@
     "node": ">=22.18"
   },
   "dependencies": {
-    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^6.0.1",
     "@gsap/react": "^2.1.2",
     "@modelcontextprotocol/server": "^2.6.0",
     "class-variance-authority": "^0.7.1",
